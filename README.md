@@ -28,7 +28,8 @@ Git-репозиторий, в котором агенты OpenCode **накап
 │   ├── pattern-miner/SKILL.md
 │   ├── skill-creator/SKILL.md
 │   ├── output-standardizer/SKILL.md
-│   └── quality-reviewer/SKILL.md
+│   ├── quality-reviewer/SKILL.md
+│   └── grill-me/SKILL.md       # допрос по плану/дизайну до общего понимания
 ├── standards/
 │   ├── README.md
 │   ├── CHANGELOG.md            # журнал решений по стандартам
@@ -63,12 +64,12 @@ python -X utf8 scripts/test_kms.py                     # автотест (во 
 
 | Команда | Назначение |
 |---|---|
-| `validate` | Проверить JSON Schema, соответствие статуса папке, наличие наблюдений, версии стандартов |
-| `similar <текст> [--file f] [--threshold 0.35]` | Найти похожие паттерны (защита от дублирования) |
-| `observe [PAT-ID] --session S --note N [--title --description --signature --example --scope --proposed --force]` | Добавить наблюдение или создать новый паттерн |
+| `validate` | Проверить JSON Schema, соответствие статуса папке, число независимых сессий, версии стандартов, «осиротевшие» отчёты ревью |
+| `similar <текст> [--file f] [--threshold 0.35]` | Найти похожие паттерны, включая отклонённые с причиной (защита от дублирования) |
+| `observe [PAT-ID] --session S --note N [--title --description --signature --example --scope --proposed --force]` | Добавить наблюдение или создать новый паттерн. В `candidate` переводят ≥3 **разных** `--session`; к `rejected` — только с `--force` |
 | `list [--status ...]` | Список паттернов |
 | `show PAT-ID` | Показать карточку |
-| `propose PAT-ID [--force]` | Создать кандидат стандарта `standards/candidates/STD-XXX.md` |
+| `propose PAT-ID [--force]` | Создать кандидат стандарта `standards/candidates/STD-XXX.md` (ID — сквозная нумерация) |
 | `approve PAT-ID --by <имя> [--version 1.0] [--rule ...]` | **Решение человека**: утвердить стандарт |
 | `reject PAT-ID --reason ...` | Отклонить паттерн/кандидат |
 | `merge PAT-ID --into PAT-ID [--note ...]` | Объединить дубликат с существующим паттерном |
@@ -84,12 +85,13 @@ python -X utf8 scripts/test_kms.py                     # автотест (во 
    ```
    Относительный путь резолвится от рабочей директории, из которой запущен OpenCode, поэтому запускайте OpenCode из корня репозитория (или укажите абсолютный путь).
 
-2. **Глобально для всех проектов** — добавьте в `~/.config/opencode/opencode.json`:
+2. **Глобально для всех проектов** — добавьте в `~/.config/opencode/opencode.json` абсолютный путь к папке `skills` вашей копии репозитория:
    ```json
-   { "skills": ["C:/Users/zhirnovaiu/Documents/Проект по умолчанию/skills"] }
+   { "skills": ["<путь-к-репозиторию>/skills"] }
    ```
+   Ограничение: KMS-скиллы (`pattern-miner`, `quality-reviewer`, `skill-creator`, `output-standardizer`) работают с файлами этого репозитория (`scripts/kms.py`, `standards/`, `patterns/`, `templates/`). В другом проекте агент должен вызывать `python -X utf8 <путь-к-репозиторию>/scripts/kms.py ...` — скрипт сам находит корень KMS по своему расположению. `grill-me` от репозитория не зависит и работает где угодно.
 
-3. **Проверка**: в новой сессии OpenCode список навыков должен содержать `pattern-miner`, `skill-creator`, `output-standardizer`, `quality-reviewer`. Если сессия была открыта до создания файлов — перезапустите OpenCode или откройте новую сессию из папки репозитория.
+3. **Проверка**: в новой сессии OpenCode список навыков должен содержать `pattern-miner`, `skill-creator`, `output-standardizer`, `quality-reviewer`, `grill-me`. Если сессия была открыта до создания файлов — перезапустите OpenCode или откройте новую сессию из папки репозитория.
 
 4. **Правила для агентов** — `AGENTS.md` в корне подхватывается автоматически (инструкции проекта).
 
