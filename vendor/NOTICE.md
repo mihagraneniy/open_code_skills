@@ -1,0 +1,49 @@
+# Сторонние материалы
+
+Навыки и правила 1С в этом репозитории взяты из открытых наборов и адаптированы:
+убраны MCP, EDT, 1С:Напарник и всё, что связано с деплоем. Ниже — откуда что взято и что изменено.
+
+## Источники
+
+| Набор | Коммит | Лицензия | Что взято |
+|---|---|---|---|
+| [IliasNizamutdinov/opencode_1c_rules_skills](https://github.com/IliasNizamutdinov/opencode_1c_rules_skills) | `4eb31b4` (2026-11-26) | MIT, [`LICENSE-opencode_1c_rules_skills`](LICENSE-opencode_1c_rules_skills) | 35 навыков `skills/1c-*` и `skills/composing-1c-queries`, правила в `rules/bsl`, `rules/bsp`, `rules/extensions`, `rules/forms`, `rules/performance`, `rules/queries`, `rules/skd`, `rules/workflow`, спецификации `docs/*-spec.md` |
+| [Nikolay-Shirokov/cc-1c-skills](https://github.com/Nikolay-Shirokov/cc-1c-skills) | `69a6715` (2026-12-20) | MIT, [`LICENSE-cc-1c-skills`](LICENSE-cc-1c-skills) | Первоисточник скриптов навыков (через набор Ilias); напрямую не копировался |
+| [comol/ai_rules_1c](https://github.com/comol/ai_rules_1c) | `2383000` (2026-12-21) | без лицензии, по словам автора в README: «Никакой лицензии, берите и используйте как хотите» | Навык `skills/1c-form-design`, агенты `.opencode/agents/1c-*.md`, правила `rules/bsl/module-structure.md`, `rules/forms/form-module.md`, `rules/metadata/metadata-xml-workarounds.md`, `rules/workflow/review-bsl-dcs.md` |
+
+Авторы набора Ilias: IliasNizamutdinov, Desko77, Nick Shirokov и участники cc-1c-skills.
+
+## Что изменено
+
+- **Навыки Ilias:** скрипты (`scripts/*.ps1`, `*.py`) не менялись. В `SKILL.md` убраны шаги с MCP,
+  AI-EDT, Напарником и `execute_query`; ссылки на навыки вне набора помечены «в этот набор не входит».
+  У `composing-1c-queries` исправлено пустое описание (`description: ">"`).
+- **`1c-code-review`:** добавлено, что в наборе доступны только скриптовые детекторы; карточки
+  каталога (`references/`) не менялись и упоминают детекторы EDT/Напарника — их агент пропускает.
+- **Правила Ilias:** шаги с MCP заменены офлайн-проверками навыков набора.
+- **Материалы comol:** ссылки на сервер стандартов `standards(name=…)` и MCP-инструменты заменены
+  путями к файлам и навыкам набора. `form-module.md` переписан под фактическое поведение скриптов
+  Ilias (`1c-form-validate` не читает `Module.bsl`, `1c-form-compile` не дописывает в существующий модуль).
+  Агенты переведены в формат OpenCode V2 (`mode: subagent`, массив `permissions`).
+- **Правила Ilias:** баннер «подключен в `instructions`» заменён на «читается по требованию»
+  у всех правил, кроме двух постоянно загружаемых.
+
+## Не взято
+
+Навыки баз, сборки, хранилища и веб-публикации (`db-*`, `epf/erf-build`, `web-*`, `storage-ops`),
+роли, XDTO, командный интерфейс, отраслевые наборы (КД, ЗУП, Клеверенс, 1С 7.7), все навыки
+и правила, требующие MCP/EDT/Напарника, утилитарные навыки не про 1С.
+Из comol не взяты `1c-layout-from-excel` (нужны OfficeCLI и `1c-data-mcp`) и правила `dcs-design`,
+`dcs-advanced-composition`, `registers-design`, `systematic-debugging`, `platform-solutions`:
+без MCP-сервера стандартов от них остаются только заголовки.
+
+## Как обновлять
+
+1. Склонировать свежую версию источника рядом.
+2. Сравнить скрипты навыков (`skills/<навык>/scripts`) — их можно заменять целиком.
+3. `SKILL.md` и правила переносить вручную: в них наши правки (см. «Что изменено»).
+4. Обновить коммит в таблице «Источники».
+5. Проверить, что не вернулись ссылки на MCP:
+   ```powershell
+   rg -i "mcp|naparnik|напарник|ai-edt|execute_query|validate_query" skills rules
+   ```

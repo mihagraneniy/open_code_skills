@@ -22,14 +22,19 @@ Git-репозиторий, в котором агенты OpenCode **накап
 
 ```
 .
-├── opencode.jsonc              # подключение skills к OpenCode
-├── AGENTS.md                   # правила для агентов (что читать, как фиксировать паттерны)
+├── opencode.jsonc              # подключение skills и постоянных правил к OpenCode
+├── AGENTS.md                   # правила для агентов + маршрутизатор задач 1С
+├── .opencode/agents/           # субагенты 1С (explorer, analyst, developer, code-reviewer, performance-optimizer)
 ├── skills/                     # Skills OpenCode (ID = имя папки)
 │   ├── pattern-miner/SKILL.md
 │   ├── skill-creator/SKILL.md
 │   ├── output-standardizer/SKILL.md
 │   ├── quality-reviewer/SKILL.md
-│   └── grill-me/SKILL.md       # допрос по плану/дизайну до общего понимания
+│   ├── grill-me/SKILL.md       # допрос по плану/дизайну до общего понимания
+│   └── 1c-*/, composing-1c-queries/   # навыки 1С (см. «Разработка 1С»)
+├── rules/                      # правила 1С по темам: bsl, bsp, extensions, forms, metadata,
+│                               #   performance, queries, skd, workflow
+├── vendor/                     # источники навыков 1С, лицензии, как обновлять
 ├── standards/
 │   ├── README.md
 │   ├── CHANGELOG.md            # журнал решений по стандартам
@@ -45,8 +50,30 @@ Git-репозиторий, в котором агенты OpenCode **накап
 │   ├── kms.py                  # CLI управления знаниями
 │   └── test_kms.py             # smoke-тест полного цикла
 └── docs/
-    └── demo-cycle.md           # разбор демонстрационного цикла
+    ├── demo-cycle.md           # разбор демонстрационного цикла
+    └── *-spec.md               # спецификации форматов 1С (DSL форм, СКД, MXL, метаданных)
 ```
+
+## Разработка 1С
+
+Набор для анализа и разработки на 1С:Предприятие 8.3: метаданные, формы, код, запросы, СКД,
+макеты и печатные формы. Работает **по XML-выгрузке конфигурации** — без MCP, EDT, 1С:Напарника,
+платформы и базы. Деплой (базы, сборка EPF/ERF, хранилище, веб-публикация) в набор не входит.
+
+Требования: Windows PowerShell 5.1+ (скрипты навыков). Python 3 — для Python-портов и `1c-bsp-api`.
+
+| Группа | Навыки |
+|---|---|
+| Анализ | `1c-config-index`, `1c-cf-info`, `1c-meta-info`, `1c-subsystem-info`, `1c-cfe-diff`, `1c-form-info`, `1c-skd-info`, `1c-mxl-info` |
+| Знания | `composing-1c-queries`, `1c-query-optimization`, `1c-bsp-api`, `1c-ssl-patterns`, `1c-form-patterns`, `1c-form-design` |
+| Запись | `1c-meta-compile`, `1c-meta-edit`, `1c-form-compile`, `1c-form-decompile`, `1c-form-edit`, `1c-form-add`, `1c-skd-compile`, `1c-skd-decompile`, `1c-skd-edit`, `1c-mxl-compile`, `1c-mxl-decompile`, `1c-template-add`, `1c-cfe-borrow`, `1c-cfe-patch-method` |
+| Проверка | `1c-meta-validate`, `1c-cf-validate`, `1c-form-validate`, `1c-skd-validate`, `1c-mxl-validate`, `1c-query-validate`, `1c-bsl-validate`, `1c-code-review` |
+
+Какой навык и какие правила брать под задачу — таблица «Маршрутизатор» в `AGENTS.md`.
+Источники, лицензии и что изменено — `vendor/NOTICE.md`.
+
+**Чего набор не проверяет:** синтаксис BSL и выполнение запросов/кода на реальных данных.
+Проверки идут по метаданным выгрузки; агент обязан писать это в разделе «Не проверено».
 
 ## Быстрый старт
 
@@ -91,7 +118,7 @@ python -X utf8 scripts/test_kms.py                     # автотест (во 
    ```
    Ограничение: KMS-скиллы (`pattern-miner`, `quality-reviewer`, `skill-creator`, `output-standardizer`) работают с файлами этого репозитория (`scripts/kms.py`, `standards/`, `patterns/`, `templates/`). В другом проекте агент должен вызывать `python -X utf8 <путь-к-репозиторию>/scripts/kms.py ...` — скрипт сам находит корень KMS по своему расположению. `grill-me` от репозитория не зависит и работает где угодно.
 
-3. **Проверка**: в новой сессии OpenCode список навыков должен содержать `pattern-miner`, `skill-creator`, `output-standardizer`, `quality-reviewer`, `grill-me`. Если сессия была открыта до создания файлов — перезапустите OpenCode или откройте новую сессию из папки репозитория.
+3. **Проверка**: в новой сессии OpenCode список навыков должен содержать `pattern-miner`, `skill-creator`, `output-standardizer`, `quality-reviewer`, `grill-me` и навыки `1c-*` (например, `1c-config-index`, `1c-skd-info`). Если сессия была открыта до создания файлов — перезапустите OpenCode или откройте новую сессию из папки репозитория.
 
 4. **Правила для агентов** — `AGENTS.md` в корне подхватывается автоматически (инструкции проекта).
 

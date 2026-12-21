@@ -2,5 +2,11 @@
   "$schema": "https://opencode.ai/config.json",
   // Подключаем Skills из этого репозитория.
   // Относительный путь резолвится от рабочей директории, из которой запущен OpenCode.
-  "skills": ["./skills"]
+  "skills": ["./skills"],
+  // Постоянно загружаемые правила 1С. Остальные правила агент читает по таблице в AGENTS.md,
+  // чтобы не держать в контексте всё сразу.
+  "instructions": [
+    "rules/performance/anti_patterns.md",
+    "rules/workflow/1c-cyrillic-windows.md"
+  ]
 }

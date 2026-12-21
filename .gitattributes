@@ -1,0 +1,22 @@
+# Политика EOL: в индексе LF, рабочая копия по локальному git-конфигу (autocrlf).
+# Скрипты PowerShell навыков 1С хранятся в UTF-8 с BOM — иначе Windows PowerShell 5.1
+# читает кириллицу в них неверно. BOM git не трогает.
+* text=auto
+
+*.sh text eol=lf
+*.py text eol=lf
+
+# Бинарные артефакты 1С и прочее
+*.epf binary
+*.erf binary
+*.cf binary
+*.cfe binary
+*.dt binary
+*.mxl binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.xlsx binary
+*.docx binary
