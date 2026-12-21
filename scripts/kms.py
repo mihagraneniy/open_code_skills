@@ -37,6 +37,8 @@ SIMILAR_THRESHOLD = 0.35  # порог косинусной близости д�
 # --------------------------------------------------------------------------
 
 _PLAIN_SAFE = re.compile(r'^[A-Za-z0-9_./@+\- ]+$')
+# Строки, которые настоящий YAML-парсер прочитает как число ("1.0" -> 1.0, "1.10" -> 1.1): всегда в кавычках.
+_NUMBER_LIKE = re.compile(r'^[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?$')
 
 
 def _yaml_scalar(value) -> str:
@@ -51,7 +53,8 @@ def _yaml_scalar(value) -> str:
     text = str(value)
     if text == "":
         return '""'
-    if _PLAIN_SAFE.match(text) and text.strip() == text and text.lower() not in ("null", "true", "false", "yes", "no", "~"):
+    if (_PLAIN_SAFE.match(text) and text.strip() == text and not _NUMBER_LIKE.match(text)
+            and text.lower() not in ("null", "true", "false", "yes", "no", "~")):
         return text
     return json.dumps(text, ensure_ascii=False)
 
@@ -264,6 +267,35 @@ def next_pattern_id() -> str:
     return f"PAT-{year}-{max(existing, default=0) + 1:03d}"
 
 
+_STD_NUM = re.compile(r"^STD-(\d+)$")
+
+
+def next_standard_id() -> str:
+    """Следующий свободный STD-NNN (сквозная нумерация, не зависит от года паттерна).
+
+    Учитывает утверждённые стандарты, кандидатов и standard_id во всех карточках
+    (в том числе отклонённых), чтобы ID никогда не переиспользовался.
+    """
+    used: set[int] = set()
+    names = [p.name for p in STANDARDS.glob("STD-*") if p.is_dir()]
+    names += [p.stem for p in (STANDARDS / "candidates").glob("STD-*.md")]
+    names += [c.get("standard_id") or "" for _, c, _ in all_patterns()]
+    for name in names:
+        m = _STD_NUM.match(name)
+        if m:
+            used.add(int(m.group(1)))
+    return f"STD-{max(used, default=0) + 1:03d}"
+
+
+def distinct_sessions(card: dict) -> int:
+    """Число независимых наблюдений = число разных сессий."""
+    return len({o.get("session") for o in card.get("observations", [])})
+
+
+def review_path(standard_id: str) -> Path:
+    return STANDARDS / "candidates" / f"{standard_id}.review.json"
+
+
 def default_body(card: dict) -> str:
     lines = [
         f"# {card['id']} — {card['title']}",
@@ -300,10 +332,11 @@ def append_journal(record: dict) -> None:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def similar_patterns(text: str, exclude_id: str | None = None, threshold: float = SIMILAR_THRESHOLD) -> list[tuple[float, dict, Path]]:
+def similar_patterns(text: str, exclude_id: str | None = None, threshold: float = SIMILAR_THRESHOLD,
+                     include_rejected: bool = False) -> list[tuple[float, dict, Path]]:
     scored = []
     for path, card, _ in all_patterns():
-        if card["id"] == exclude_id or card.get("status") == "rejected":
+        if card["id"] == exclude_id or (card.get("status") == "rejected" and not include_rejected):
             continue
         score = similarity(text, pattern_payload(card))
         if score >= threshold:
@@ -337,8 +370,8 @@ def cmd_validate(_args) -> int:
             problems.append(f"{rel}: {err}")
         if path.parent.name != card.get("status"):
             problems.append(f"{rel}: status={card.get('status')} не совпадает с папкой {path.parent.name}")
-        if card.get("status") in ("candidate", "approved") and len(card.get("observations", [])) < CANDIDATE_THRESHOLD:
-            problems.append(f"{rel}: статус {card.get('status')} при {len(card.get('observations', []))} наблюдениях (< {CANDIDATE_THRESHOLD})")
+        if card.get("status") in ("candidate", "approved") and distinct_sessions(card) < CANDIDATE_THRESHOLD:
+            problems.append(f"{rel}: статус {card.get('status')} при {distinct_sessions(card)} независимых сессиях (< {CANDIDATE_THRESHOLD})")
         if card.get("status") == "approved" and not card.get("standard_id"):
             problems.append(f"{rel}: approved без standard_id")
         if card.get("id") not in journal_ids and journal_ids:
@@ -358,6 +391,11 @@ def cmd_validate(_args) -> int:
         if "candidates" not in path.parts and isinstance(data.get("version"), str):
             if path.name != f"v{data['version']}.md":
                 problems.append(f"{rel}: имя файла не совпадает с версией v{data['version']}.md")
+    # отчёты ревью в candidates/ должны лежать рядом со своим кандидатом
+    for path in sorted((STANDARDS / "candidates").glob("*.review.json")):
+        std_id = path.name[: -len(".review.json")]
+        if not (STANDARDS / "candidates" / f"{std_id}.md").exists():
+            problems.append(f"{path.relative_to(ROOT).as_posix()}: отчёт ревью без кандидата {std_id}.md")
     if problems:
         print("Ошибки валидации:")
         for p in problems:
@@ -372,13 +410,16 @@ def cmd_similar(args) -> int:
     if not text:
         print("Укажите текст или --file", file=sys.stderr)
         return 2
-    matches = similar_patterns(text, threshold=args.threshold)
+    matches = similar_patterns(text, threshold=args.threshold, include_rejected=True)
     if not matches:
         print("Похожих паттернов не найдено — можно создавать новый паттерн.")
         return 0
     print("Похожие паттерны (проверьте, возможно, это дубликат):")
     for score, card, path in matches:
         print(f"  {score:.2f}  {card['id']}  [{card['status']}]  {card['title']}  ({path.relative_to(ROOT).as_posix()})")
+        decision = card.get("decision")
+        if card.get("status") == "rejected" and decision:
+            print(f"        отклонён ({decision['action']}, {decision['date']}): {decision['note']}")
     return 0
 
 
@@ -396,6 +437,11 @@ def cmd_observe(args) -> int:
     if args.pattern:
         path = _resolve_pattern(args.pattern)
         card, body = load_card(path)
+        if card["status"] == "rejected" and not args.force:
+            decision = card.get("decision") or {}
+            print(f"{card['id']} отклонён ({decision.get('note', 'без причины')}). Наблюдение не добавлено.", file=sys.stderr)
+            print("Если появились новые основания — повторите с --force.", file=sys.stderr)
+            return 1
         headline = args.title or card["title"]
         compare_text = " ".join([headline, card.get("description", ""), " ".join(card.get("signature", [])), note])
         matches = similar_patterns(compare_text, exclude_id=card["id"])
@@ -405,7 +451,7 @@ def cmd_observe(args) -> int:
                 card["examples"].append(example)
         card["last_observed"] = max(card["last_observed"], date)
         old_status = card["status"]
-        if old_status == "discovered" and len(card["observations"]) >= CANDIDATE_THRESHOLD:
+        if old_status == "discovered" and distinct_sessions(card) >= CANDIDATE_THRESHOLD:
             card["status"] = "candidate"
         body = _rewrite_observations(body, card)
         old_path = path
@@ -415,7 +461,10 @@ def cmd_observe(args) -> int:
             old_path.unlink()
         append_journal({"ts": now_iso(), "event": "observation", "pattern_id": card["id"], "session": session, "date": date, "note": note,
                         "count": len(card["observations"]), "status": card["status"]})
-        print(f"{card['id']}: наблюдение #{len(card['observations'])} добавлено, статус {old_status} -> {card['status']}")
+        print(f"{card['id']}: наблюдение #{len(card['observations'])} добавлено "
+              f"(независимых сессий: {distinct_sessions(card)}), статус {old_status} -> {card['status']}")
+        if card["status"] == "discovered" and len(card["observations"]) >= CANDIDATE_THRESHOLD:
+            print(f"  i Для перехода в candidate нужно ≥{CANDIDATE_THRESHOLD} разных --session.")
         _print_matches(matches)
         return 0
 
@@ -514,12 +563,13 @@ def cmd_propose(args) -> int:
         print(f"{card['id']} в статусе {card['status']} — предложение не создаётся", file=sys.stderr)
         return 1
     if card["status"] == "discovered":
-        print(f"ВНИМАНИЕ: {card['id']} пока в статусе discovered ({len(card['observations'])} < {CANDIDATE_THRESHOLD} наблюдений).")
+        print(f"ВНИМАНИЕ: {card['id']} пока в статусе discovered "
+              f"({distinct_sessions(card)} < {CANDIDATE_THRESHOLD} независимых сессий).")
         if not args.force:
             print("Сначала соберите наблюдения (observe) или используйте --force.")
             return 1
         card["status"] = "candidate"
-    std_id = card.get("standard_id") or f"STD-{card['id'].rsplit('-', 1)[1]}"
+    std_id = card.get("standard_id") or next_standard_id()
     card["standard_id"] = std_id
     _move_card(card, body, path)
     decision = {
@@ -541,7 +591,7 @@ def cmd_propose(args) -> int:
     append_journal({"ts": now_iso(), "event": "propose", "pattern_id": card["id"], "standard_id": std_id, "session": args.session})
     print(f"{card['id']} -> статус candidate. Кандидат в стандарт создан: {cand_path.relative_to(ROOT).as_posix()}")
     print(f"Для утверждения человеком: python -X utf8 scripts/kms.py approve {card['id']} --by <имя>")
-    print(f"Отклонить: reject {card['id']} --reason ... | Объединить: merge {card['id']} {card['id']} ...")
+    print(f"Отклонить: reject {card['id']} --reason ... | Объединить: merge {card['id']} --into <PAT-ID> --note ...")
     return 0
 
 
@@ -575,9 +625,11 @@ def _candidate_body(decision: dict, card: dict) -> str:
 
 ## Проверка quality-reviewer
 
-- [x] Правило сформулировано как проверяемое действие
-- [x] Есть ≥ {CANDIDATE_THRESHOLD} независимых наблюдений
-- [x] Не дублирует утверждённые стандарты (см. `similar`)
+> Заполняется ревьюером; итог — в `standards/candidates/{decision['id']}.review.json`.
+
+- [ ] Правило сформулировано как проверяемое действие
+- [ ] Есть ≥ {CANDIDATE_THRESHOLD} независимых наблюдений (сейчас разных сессий: {distinct_sessions(card)})
+- [ ] Не дублирует утверждённые стандарты (см. `similar`)
 """
 
 
@@ -607,26 +659,27 @@ def cmd_approve(args) -> int:
     decision["approved_by"] = args.by
     if args.rule:
         decision["rule"] = args.rule
-    brain = ROOT / "docs" / "brain"
-    if decision["id"].startswith("STD-"):
-        brain.mkdir(parents=True, exist_ok=True)
-        write_text(brain / f"{decision['id']}.md",
-                   f"# {decision['id']} — {decision['title']}\n\n"
-                   f"Утверждённый стандарт v{decision['version']}, действует с {date}.\n"
-                   f"Полная версия и обоснование: `standards/{decision['id']}/v{decision['version']}.md`.\n\n"
-                   f"**Правило:** {decision['rule']}\n\n"
-                   f"**Область:** {decision['scope']}\n")
     errors = validate_against_schema(decision, "standard.schema.json")
     if errors:
         print("Стандарт невалиден:", *errors, sep="\n  ")
         return 1
-    versions = sorted((STANDARDS / decision["id"]).glob("v*.md")) if (STANDARDS / decision["id"]).exists() else []
     final_path = STANDARDS / decision["id"] / f"v{decision['version']}.md"
     if final_path.exists():
         print(f"Версия v{decision['version']} уже существует и не перезаписывается. Укажите новую --version.", file=sys.stderr)
         return 1
+    # Все проверки пройдены — только теперь пишем файлы (прежние версии остаются на месте).
     write_text(final_path, dump_front_matter(decision) + "\n" + _approved_body(decision, card))
-    # история версий: копия предыдущей версии рядом? нет — прежние версии остаются на месте (v0.x / v1.0 ...)
+    brain = ROOT / "docs" / "brain"
+    write_text(brain / f"{decision['id']}.md",
+               f"# {decision['id']} — {decision['title']}\n\n"
+               f"Утверждённый стандарт v{decision['version']}, действует с {date}.\n"
+               f"Полная версия и обоснование: `standards/{decision['id']}/v{decision['version']}.md`.\n\n"
+               f"**Правило:** {decision['rule']}\n\n"
+               f"**Область:** {decision['scope']}\n")
+    review = review_path(decision["id"])
+    if review.exists():
+        # отчёт ревью сохраняется рядом с утверждённой версией как часть истории решения
+        review.replace(final_path.with_name(f"v{decision['version']}.review.json"))
     cand_path.unlink()
     card["status"] = "approved"
     card["decision"] = {"action": "approve", "date": date, "note": f"STD {decision['version']} ({args.by})"}
@@ -689,16 +742,22 @@ def _write_changelog(row: str | None = None) -> None:
         write_text(changelog, text.rstrip("\n") + "\n" + row + "\n")
 
 
+def _drop_candidate(standard_id: str | None) -> None:
+    """Удаляет предложение стандарта и его отчёт ревью (решение остаётся в карточке, CHANGELOG и журнале)."""
+    if not standard_id:
+        return
+    for path in (STANDARDS / "candidates" / f"{standard_id}.md", review_path(standard_id)):
+        if path.exists():
+            path.unlink()
+
+
 def cmd_reject(args) -> int:
     path = _resolve_pattern(args.pattern)
     card, body = load_card(path)
     if card["status"] not in ("discovered", "candidate"):
         print(f"{card['id']} в статусе {card['status']}: отклонять можно discovered/candidate", file=sys.stderr)
         return 1
-    if card.get("standard_id"):
-        cand = STANDARDS / "candidates" / f"{card['standard_id']}.md"
-        if cand.exists():
-            cand.unlink()
+    _drop_candidate(card.get("standard_id"))
     card["status"] = "rejected"
     card["decision"] = {"action": "reject", "date": today(), "note": args.reason}
     body = _rewrite_decision(body, card)
@@ -721,6 +780,9 @@ def cmd_merge(args) -> int:
     if src["status"] not in ("discovered", "candidate"):
         print(f"Исходный {src['id']} в статусе {src['status']}: объединять можно только discovered/candidate", file=sys.stderr)
         return 1
+    if tgt["status"] == "rejected":
+        print(f"Целевой {tgt['id']} отклонён: объединять в rejected-паттерн нельзя", file=sys.stderr)
+        return 1
     # переносим наблюдения, примеры, сигнатуру
     tgt.setdefault("observations", []).extend(src.get("observations", []))
     tgt["observations"].sort(key=lambda o: (o["date"], o["session"]))
@@ -731,11 +793,10 @@ def cmd_merge(args) -> int:
         if sig not in tgt.setdefault("signature", []):
             tgt["signature"].append(sig)
     tgt["last_observed"] = max(tgt["last_observed"], src["last_observed"])
+    if tgt["status"] == "discovered" and distinct_sessions(tgt) >= CANDIDATE_THRESHOLD:
+        tgt["status"] = "candidate"
     tgt_body = _rewrite_observations(tgt_body, tgt)
-    if src.get("standard_id"):
-        cand = STANDARDS / "candidates" / f"{src['standard_id']}.md"
-        if cand.exists():
-            cand.unlink()
+    _drop_candidate(src.get("standard_id"))
     src["status"] = "rejected"
     src["decision"] = {"action": "merge", "date": today(), "note": f"объединён с {tgt['id']}"}
     src_body = _rewrite_decision(src_body, src)
@@ -795,7 +856,7 @@ def cmd_demo(args) -> int:
         if i == 1:
             card["examples"].append("Отчёт: «Итог: … / Изменения: 3 файла / Проверка: 12 тестов прошли / Риски: нет»")
         old_status = card["status"]
-        if card["status"] == "discovered" and len(card["observations"]) >= CANDIDATE_THRESHOLD:
+        if card["status"] == "discovered" and distinct_sessions(card) >= CANDIDATE_THRESHOLD:
             card["status"] = "candidate"
         save_card(card, default_body(card))
         if old_status == "discovered" and card["status"] == "candidate":
@@ -808,7 +869,7 @@ def cmd_demo(args) -> int:
     print(f"  карточка: patterns/{card['status']}/{demo_id}.md ({len(card['observations'])} наблюдения, порог {CANDIDATE_THRESHOLD})")
 
     print("=== ШАГ 2. skill-creator / output-standardizer: предложение стандарта (без авто-утверждения) ===")
-    std_id = f"STD-{demo_id.rsplit('-', 1)[1]}"
+    std_id = next_standard_id()
     card["standard_id"] = std_id
     save_card(card, _rewrite_observations(default_body(card), card))
     decision = {
@@ -834,11 +895,11 @@ def cmd_demo(args) -> int:
               "created_at": date}
     for err in validate_against_schema(report, "review-report.schema.json"):
         raise SystemExit(f"demo: invalid review report: {err}")
-    review_path = STANDARDS / "candidates" / f"{std_id}.review.json"
-    write_text(review_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    report_path = review_path(std_id)
+    write_text(report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     for c in checks:
         print(f"  [{'x' if c['passed'] else ' '}] {c['name']}: {c['comment']}")
-    print(f"  отчёт: {review_path.relative_to(ROOT).as_posix()} — решение: {report['decision']}")
+    print(f"  отчёт: {report_path.relative_to(ROOT).as_posix()} — решение: {report['decision']}")
 
     if args.stop_before_approval:
         print("=== Остановлено перед утверждением (--stop-before-approval). Ваш ход: approve / reject / merge ===")

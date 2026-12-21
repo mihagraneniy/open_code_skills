@@ -23,7 +23,7 @@ python -X utf8 scripts/kms.py observe --title "Структурированны�
 
 python -X utf8 scripts/kms.py observe PAT-2026-001 --session ses-demo-2 --note "Не было перечня файлов и результата тестов."
 python -X utf8 scripts/kms.py observe PAT-2026-001 --session ses-demo-3 --note "Структурированный отчёт принят без доработок."
-# -> наблюдение #3: статус discovered -> candidate (авто-переход только до candidate)
+# -> наблюдение #3: статус discovered -> candidate (нужно ≥3 разных --session; авто-переход только до candidate)
 ```
 
 ## Шаг 2. Предложение стандарта (без авто-утверждения)
@@ -35,7 +35,7 @@ python -X utf8 scripts/kms.py propose PAT-2026-001
 
 ## Шаг 3. quality-reviewer: отчёт о проверке
 
-`standards/candidates/STD-001.review.json` (схема `schemas/review-report.schema.json`):
+`standards/candidates/STD-001.review.json` (после `approve` переносится в `standards/STD-001/v1.0.review.json`; схема `schemas/review-report.schema.json`):
 
 | Проверка | Результат |
 |---|---|
@@ -80,7 +80,7 @@ python -X utf8 scripts/kms.py observe --title "Отчёт о выполнени�
 patterns/approved/PAT-2026-001.md      # карточка с 3 наблюдениями и решением approve
 patterns/journal.jsonl                 # 5 записей: 3 observation, propose, approve
 standards/STD-001/v1.0.md              # утверждённый стандарт
-standards/candidates/STD-001.review.json  # отчёт ревью
+standards/STD-001/v1.0.review.json     # отчёт ревью (переносится сюда при approve)
 standards/CHANGELOG.md                 # строка о решении
 docs/brain/STD-001.md                  # краткая карточка для агентов
 ```
