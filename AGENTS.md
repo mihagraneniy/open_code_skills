@@ -90,6 +90,7 @@ powershell.exe -NoProfile -File skills/<навык>/scripts/<скрипт>.ps1 <
 | Ревью кода | `1c-code-review`, `1c-bsl-validate` | `rules/workflow/code-review-checklist.md`, `rules/workflow/review-bsl-dcs.md` |
 | Разобраться в незнакомом коде | `1c-config-index`, `*-info`, поиск `rg` по выгрузке | `rules/workflow/code-exploration-guide.md` |
 | Ошибка во время выполнения, странное поведение | `1c-config-index`, `*-info`, поиск `rg` | `rules/bsl/1c-bsl-runtime-specifics.md`, `rules/bsl/1c-transactions-and-locks.md` |
+| Описать объект, составить структуру документации | `1c-doc-structure` (сам вызывает нужные `*-info`) | `rules/workflow/code-exploration-guide.md` |
 | План или дизайн до реализации | `grill-me` | — |
 
 Постоянно в контексте (через `opencode.jsonc`) только `rules/performance/anti_patterns.md` и
@@ -102,7 +103,7 @@ powershell.exe -NoProfile -File skills/<навык>/scripts/<скрипт>.ps1 <
 | Агент | Для чего | Права |
 |---|---|---|
 | `1c-explorer` | Исследовать конфигурацию и код | только чтение |
-| `1c-analyst` | Требования, ТЗ, ответы на вопросы в терминах 1С | чтение, запись документов |
+| `1c-analyst` | Требования, ТЗ, структура документации, ответы на вопросы в терминах 1С | чтение, запись документов |
 | `1c-developer` | Писать код, запросы, формы, СКД, макеты | чтение и запись |
 | `1c-code-reviewer` | Ревью по каталогу дефектов | только чтение |
 | `1c-performance-optimizer` | Запросы и циклы, узкие места | чтение и запись |
@@ -117,4 +118,4 @@ powershell.exe -NoProfile -File skills/<навык>/scripts/<скрипт>.ps1 <
 - ❌ Хранить секреты/токены в репозитории.
 - ❌ Выдумывать имена объектов, реквизитов, таблиц и методов 1С — только из выгрузки (`1c-config-index`, `*-info`, `1c-bsp-api check`).
 - ❌ Писать «проверено», если проверял только по метаданным: синтаксис и выполнение набор не проверяет.
-- ❌ Править файлы `skills/1c-*`, `rules/` вручную без пометки в `vendor/NOTICE.md` — это код сторонних наборов (см. там же, как обновлять).
+- ❌ Править файлы `skills/1c-*`, `rules/` вручную без пометки в `vendor/NOTICE.md` — это код сторонних наборов, кроме собственного `1c-doc-structure` (см. там же, как обновлять).
