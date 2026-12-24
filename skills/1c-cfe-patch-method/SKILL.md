@@ -104,6 +104,10 @@ powershell.exe -NoProfile -File skills/1c-cfe-patch-method/scripts/cfe-patch-met
 ... -ExtensionPath src -ConfigPath C:\cfsrc\erp -Actualize
 ```
 
+## После правки
+
+Написал тело перехватчика - проверь модуль расширения навыком `1c-bsl-check`.
+
 ## Генерируемый код (Before)
 
 ```bsl

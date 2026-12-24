@@ -3,6 +3,19 @@
   // Подключаем Skills из этого репозитория.
   // Относительный путь резолвится от рабочей директории, из которой запущен OpenCode.
   "skills": ["./skills"],
+  // Собственный MCP-сервер: https://github.com/mihagraneniy/mcp_for_opencode_bsl (установка - его INSTALL.md).
+  // Не запущен - OpenCode работает без его инструментов. Отключить: "disabled": true.
+  "mcp": {
+    "servers": {
+      "onec": {
+        "type": "remote",
+        "url": "http://127.0.0.1:8000/mcp",
+        // Инструменты видны модели напрямую, под именами onec_check_code, onec_help_get и т.д.
+        "codemode": false,
+        "timeout": { "execution": 300000 }
+      }
+    }
+  },
   // Постоянно загружаемые правила 1С. Остальные правила агент читает по таблице в AGENTS.md,
   // чтобы не держать в контексте всё сразу.
   "instructions": [

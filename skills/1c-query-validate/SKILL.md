@@ -87,6 +87,7 @@ powershell.exe -NoProfile -File "skills/1c-query-validate/scripts/query-validate
 
 ## Связанные навыки
 
+- `1c-bsl-check` - синтаксис запроса внутри модуля (диагностика `QueryParseError`)
 - `1c-config-index` - строит индекс, без него проверка не работает
 - `composing-1c-queries` - как писать запросы: синтаксис, функции, подводные камни
 - `1c-query-optimization` - разбор производительности запроса

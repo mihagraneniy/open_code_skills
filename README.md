@@ -22,7 +22,7 @@ Git-репозиторий, в котором агенты OpenCode **накап
 
 ```
 .
-├── opencode.jsonc              # подключение skills и постоянных правил к OpenCode
+├── opencode.jsonc              # подключение skills, постоянных правил и MCP-сервера onec
 ├── AGENTS.md                   # правила для агентов + маршрутизатор задач 1С
 ├── .opencode/agents/           # субагенты 1С (explorer, analyst, developer, code-reviewer, performance-optimizer)
 ├── skills/                     # Skills OpenCode (ID = имя папки)
@@ -57,8 +57,9 @@ Git-репозиторий, в котором агенты OpenCode **накап
 ## Разработка 1С
 
 Набор для анализа и разработки на 1С:Предприятие 8.3: метаданные, формы, код, запросы, СКД,
-макеты и печатные формы. Работает **по XML-выгрузке конфигурации** — без MCP, EDT, 1С:Напарника,
-платформы и базы. Деплой (базы, сборка EPF/ERF, хранилище, веб-публикация) в набор не входит.
+макеты и печатные формы. Работает **по XML-выгрузке конфигурации** — без EDT, 1С:Напарника,
+платформы и базы. Проверку BSL, справку платформы и поиск по коду добавляет MCP-сервер
+[onec-mcp](https://github.com/mihagraneniy/mcp_for_opencode_bsl). Деплой (базы, сборка EPF/ERF, хранилище, веб-публикация) в набор не входит.
 
 Требования: Windows PowerShell 5.1+ (скрипты навыков). Python 3 — для Python-портов и `1c-bsp-api`.
 
@@ -66,15 +67,25 @@ Git-репозиторий, в котором агенты OpenCode **накап
 |---|---|
 | Анализ | `1c-config-index`, `1c-cf-info`, `1c-meta-info`, `1c-subsystem-info`, `1c-cfe-diff`, `1c-form-info`, `1c-skd-info`, `1c-mxl-info` |
 | Знания | `composing-1c-queries`, `1c-query-optimization`, `1c-bsp-api`, `1c-ssl-patterns`, `1c-form-patterns`, `1c-form-design` |
-| Документация | `1c-doc-structure` — структура описания объекта, заполненная фактами из выгрузки |
+| Документация | `1c-doc-structure` — структура описания объекта, заполненная фактами из выгрузки; `1c-doc-terms` — замена английских названий русскими терминами 1С |
 | Запись | `1c-meta-compile`, `1c-meta-edit`, `1c-form-compile`, `1c-form-decompile`, `1c-form-edit`, `1c-form-add`, `1c-skd-compile`, `1c-skd-decompile`, `1c-skd-edit`, `1c-mxl-compile`, `1c-mxl-decompile`, `1c-template-add`, `1c-cfe-borrow`, `1c-cfe-patch-method` |
-| Проверка | `1c-meta-validate`, `1c-cf-validate`, `1c-form-validate`, `1c-skd-validate`, `1c-mxl-validate`, `1c-query-validate`, `1c-bsl-validate`, `1c-code-review` |
+| Проверка | `1c-bsl-check` (BSL LS), `1c-meta-validate`, `1c-cf-validate`, `1c-form-validate`, `1c-skd-validate`, `1c-mxl-validate`, `1c-query-validate`, `1c-bsl-validate`, `1c-code-review` |
 
 Какой навык и какие правила брать под задачу — таблица «Маршрутизатор» в `AGENTS.md`.
 Источники, лицензии и что изменено — `vendor/NOTICE.md`.
 
-**Чего набор не проверяет:** синтаксис BSL и выполнение запросов/кода на реальных данных.
-Проверки идут по метаданным выгрузки; агент обязан писать это в разделе «Не проверено».
+### Сервер onec-mcp
+
+Подключен в `opencode.jsonc` по адресу `http://127.0.0.1:8000/mcp`. Установка — по `INSTALL.md` его
+репозитория. Чтобы диагностики совпадали с каталогом ревью, положите содержимое
+`skills/1c-code-review/assets/bsl-ls-gate.json` в `config/bsl-language-server.json` сервера.
+Подключаете навыки к другому проекту — перенесите туда и раздел `mcp` из `opencode.jsonc`.
+
+Сервер необязателен: без него навыки работают, а синтаксис BSL и вызовы платформы агент указывает в
+«Не проверено».
+
+**Чего набор не проверяет:** выполнение запросов и кода на реальных данных. Агент обязан писать это в
+разделе «Не проверено».
 
 ## Быстрый старт
 
