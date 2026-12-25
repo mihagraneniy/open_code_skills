@@ -39,7 +39,7 @@
 
 ## Собственное
 
-`skills/1c-bsl-check`, `skills/1c-doc-structure`, `skills/1c-doc-terms`, `rules/workflow/onec-mcp.md`,
+`skills/1c-bsl-check`, `skills/1c-doc-structure`, `skills/1c-doc-terms`, `skills/1c-role-access`, `rules/workflow/onec-mcp.md`,
 `rules/workflow/1c-framework.md`, `rules/workflow/defect-evidence.md`, `rules/bsl/platform-false-defects.md` и
 `skills/1c-code-review/references/bsl-ls-map.md` написаны для этого репозитория. Словарь `1c-doc-terms`
 частично собран из соответствий в скриптах набора Ilias.

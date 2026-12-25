@@ -65,9 +65,9 @@ Git-репозиторий, в котором агенты OpenCode **накап
 
 | Группа | Навыки |
 |---|---|
-| Анализ | `1c-config-index`, `1c-cf-info`, `1c-meta-info`, `1c-subsystem-info`, `1c-cfe-diff`, `1c-form-info`, `1c-skd-info`, `1c-mxl-info` |
+| Анализ | `1c-config-index`, `1c-cf-info`, `1c-meta-info`, `1c-subsystem-info`, `1c-cfe-diff`, `1c-form-info`, `1c-skd-info`, `1c-mxl-info`, `1c-role-access` — права всех ролей на объект |
 | Знания | `composing-1c-queries`, `1c-query-optimization`, `1c-bsp-api`, `1c-ssl-patterns`, `1c-form-patterns`, `1c-form-design` |
-| Документация | `1c-doc-structure` — структура описания объекта, заполненная фактами из выгрузки; `1c-doc-terms` — замена английских названий русскими терминами 1С |
+| Документация | `1c-doc-structure` — полный анализ объекта или его структура по фактам из выгрузки; `1c-doc-terms` — замена английских названий русскими терминами 1С |
 | Запись | `1c-meta-compile`, `1c-meta-edit`, `1c-form-compile`, `1c-form-decompile`, `1c-form-edit`, `1c-form-add`, `1c-skd-compile`, `1c-skd-decompile`, `1c-skd-edit`, `1c-mxl-compile`, `1c-mxl-decompile`, `1c-template-add`, `1c-cfe-borrow`, `1c-cfe-patch-method` |
 | Проверка | `1c-bsl-check` (BSL LS), `1c-meta-validate`, `1c-cf-validate`, `1c-form-validate`, `1c-skd-validate`, `1c-mxl-validate`, `1c-query-validate`, `1c-bsl-validate`, `1c-code-review` |
 

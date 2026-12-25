@@ -15,6 +15,9 @@ permissions:
     resource: "powershell.exe -NoProfile -File *skills/1c-config-index/scripts/*"
     effect: allow
   - action: shell
+    resource: "powershell.exe -NoProfile -File *skills/1c-role-access/scripts/*"
+    effect: allow
+  - action: shell
     resource: "powershell.exe -NoProfile -File *skills/1c-*-validate/scripts/*"
     effect: allow
   - action: shell

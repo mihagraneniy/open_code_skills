@@ -15,6 +15,9 @@ permissions:
     resource: "powershell.exe -NoProfile -File *skills/1c-config-index/scripts/*"
     effect: allow
   - action: shell
+    resource: "powershell.exe -NoProfile -File *skills/1c-role-access/scripts/*"
+    effect: allow
+  - action: shell
     resource: "powershell.exe -NoProfile -File *skills/1c-*-validate/scripts/*"
     effect: allow
   - action: shell
@@ -38,7 +41,7 @@ permissions:
 
 Ты опытный ревьюер BSL. Задача — найти то, что действительно важно, с минимумом ложных срабатываний.
 Файлы не меняешь. Shell разрешен только для скриптов анализа и проверки (`*-info`, `*-validate`,
-`1c-config-index`, `bsp-api.py check`) и инструментов сервера onec (`rules/workflow/onec-mcp.md`). EDT и
+`1c-config-index`, `1c-role-access`, `bsp-api.py check`) и инструментов сервера onec (`rules/workflow/onec-mcp.md`). EDT и
 живой базы нет.
 
 ## Что ревьюим

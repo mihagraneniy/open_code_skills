@@ -63,6 +63,7 @@ powershell.exe -NoProfile -File "<корень набора>/skills/<навык>
 | Разобраться в незнакомом коде | `1c-config-index`, `*-info`, `code_search` сервера `onec`, поиск `rg` по выгрузке | `rules/workflow/code-exploration-guide.md` |
 | Ошибка во время выполнения, странное поведение | `1c-config-index`, `*-info`, поиск `rg` | `rules/bsl/1c-bsl-runtime-specifics.md`, `rules/bsl/1c-transactions-and-locks.md` |
 | Описать объект, составить структуру документации | `1c-doc-structure` (сам вызывает нужные `*-info`) | `rules/workflow/code-exploration-guide.md` |
+| Кому доступен объект, какие роли дают право | `1c-role-access` | — |
 | Английские названия в документации | `1c-doc-terms` (перед выдачей любого документа) | — |
 | План или дизайн до реализации | `grill-me` | — |
 
