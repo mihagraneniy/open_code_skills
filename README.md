@@ -67,7 +67,7 @@ Git-репозиторий, в котором агенты OpenCode **накап
 |---|---|
 | Анализ | `1c-config-index`, `1c-cf-info`, `1c-meta-info`, `1c-subsystem-info`, `1c-cfe-diff`, `1c-form-info`, `1c-skd-info`, `1c-mxl-info`, `1c-role-access` — права всех ролей на объект |
 | Знания | `composing-1c-queries`, `1c-query-optimization`, `1c-bsp-api`, `1c-ssl-patterns`, `1c-form-patterns`, `1c-form-design` |
-| Документация | `1c-doc-structure` — полный анализ объекта или его структура по фактам из выгрузки; `1c-doc-terms` — замена английских названий русскими терминами 1С |
+| Документация | `1c-doc-structure` — полный анализ объекта (файлы «Анализ», «Задачи», «Описание») или структура документации; `1c-defect-tasks` — задачи разработчику по дефектам; `1c-user-guide` — описание для пользователей; `1c-doc-terms` — замена английских названий русскими терминами 1С |
 | Запись | `1c-meta-compile`, `1c-meta-edit`, `1c-form-compile`, `1c-form-decompile`, `1c-form-edit`, `1c-form-add`, `1c-skd-compile`, `1c-skd-decompile`, `1c-skd-edit`, `1c-mxl-compile`, `1c-mxl-decompile`, `1c-template-add`, `1c-cfe-borrow`, `1c-cfe-patch-method` |
 | Проверка | `1c-bsl-check` (BSL LS), `1c-meta-validate`, `1c-cf-validate`, `1c-form-validate`, `1c-skd-validate`, `1c-mxl-validate`, `1c-query-validate`, `1c-bsl-validate`, `1c-code-review` |
 
@@ -163,7 +163,16 @@ python -X utf8 scripts/test_kms.py                     # автотест (во 
    ```powershell
    New-Item -ItemType Directory -Force "$HOME/.config/opencode/agents" | Out-Null; Copy-Item "<путь-к-репозиторию>/.opencode/agents/1c-*.md" "$HOME/.config/opencode/agents/"
    ```
-3. Откройте новую сессию в папке проекта и попросите разобрать любой объект выгрузки. Команда агента должна
+3. Проверьте, что Windows разрешает запуск скриптов:
+   ```powershell
+   Get-ExecutionPolicy
+   ```
+   Ответ `Restricted` или `AllSigned` - навыки со скриптами не заработают. Разрешить локальные скрипты для своей
+   учетной записи (если политику не задает администратор):
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+   ```
+4. Откройте новую сессию в папке проекта и попросите разобрать любой объект выгрузки. Команда агента должна
    содержать полный путь к скрипту.
 
 KMS-навыки из другого проекта пишут наблюдения и стандарты в этот репозиторий, а не в проект.

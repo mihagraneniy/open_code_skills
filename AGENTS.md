@@ -58,4 +58,4 @@ python -X utf8 scripts/kms.py approve <PAT-ID> --by <человек>   # ТОЛ�
 - ❌ Изменять `patterns/journal.jsonl` вручную.
 - ❌ Утверждать стандарты без решения человека.
 - ❌ Хранить секреты/токены в репозитории.
-- ❌ Править файлы `skills/1c-*`, `rules/` вручную без пометки в `vendor/NOTICE.md` — это код сторонних наборов, кроме собственных `1c-bsl-check`, `1c-doc-structure`, `1c-doc-terms`, `1c-role-access` (см. там же, как обновлять).
+- ❌ Править файлы `skills/1c-*`, `rules/` вручную без пометки в `vendor/NOTICE.md` — это код сторонних наборов, кроме собственных `1c-bsl-check`, `1c-doc-structure`, `1c-doc-terms`, `1c-role-access`, `1c-defect-tasks`, `1c-user-guide` (см. там же, как обновлять).

@@ -26,6 +26,11 @@ powershell.exe -NoProfile -File "<корень набора>/skills/<навык>
 У большинства навыков есть Python-порт (`python "<корень набора>/skills/<навык>/scripts/<скрипт>.py"`);
 `1c-bsp-api` есть только на Python. Пути с кириллицей - `rules/workflow/1c-cyrillic-windows.md`.
 
+**PowerShell не запускает скрипт** («выполнение сценариев отключено в этой системе») - остановись до начала
+анализа и скажи об этом пользователю. Есть Python-порт - работай через него. Нет - политику выполнения
+меняет сам пользователь, команда в `README.md` набора. Не обходи ее ключами запуска и не заменяй
+скрипт ручным поиском молча: права и термины так теряются.
+
 **Нужного файла набора нет** (правила, каталога дефектов, шаблона) - скажи об этом до начала работы и
 назови путь, который искал. Не продолжай молча и не откладывай это до конца отчета.
 
@@ -62,7 +67,8 @@ powershell.exe -NoProfile -File "<корень набора>/skills/<навык>
 | Записать дефект куда угодно: ревью, отчет, документация | — | `rules/workflow/defect-evidence.md`, `rules/bsl/platform-false-defects.md` |
 | Разобраться в незнакомом коде | `1c-config-index`, `*-info`, `code_search` сервера `onec`, поиск `rg` по выгрузке | `rules/workflow/code-exploration-guide.md` |
 | Ошибка во время выполнения, странное поведение | `1c-config-index`, `*-info`, поиск `rg` | `rules/bsl/1c-bsl-runtime-specifics.md`, `rules/bsl/1c-transactions-and-locks.md` |
-| Описать объект, составить структуру документации | `1c-doc-structure` (сам вызывает нужные `*-info`) | `rules/workflow/code-exploration-guide.md` |
+| Полный анализ объекта: файлы `Анализ_`, `Задачи_`, `Описание_` | `1c-doc-structure` → `1c-defect-tasks` → `1c-user-guide` | `rules/workflow/defect-evidence.md`, `rules/bsl/platform-false-defects.md` |
+| Только структура документации | `1c-doc-structure` (сам вызывает нужные `*-info`) | `rules/workflow/code-exploration-guide.md` |
 | Кому доступен объект, какие роли дают право | `1c-role-access` | — |
 | Английские названия в документации | `1c-doc-terms` (перед выдачей любого документа) | — |
 | План или дизайн до реализации | `grill-me` | — |
