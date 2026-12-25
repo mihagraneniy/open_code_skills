@@ -5,6 +5,9 @@ description: "Перехватчики методов в расширении 1�
 
 # /cfe-patch-method - Генерация перехватчика метода
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Генерирует `.bsl` файл с декоратором перехвата для заимствованного объекта расширения. Создает файл, дописывает
 в существующий регион или, если перехватчик `&ИзменениеИКонтроль` уже стоит, сверяет его с оригиналом и переносит
 правки в новую редакцию метода.
@@ -82,7 +85,7 @@ description: "Перехватчики методов в расширении 1�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-cfe-patch-method/scripts/cfe-patch-method.ps1 -ExtensionPath src -ModulePath "Catalog.Контрагенты.ObjectModule" -MethodName "ПриЗаписи" -InterceptorType Before
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/cfe-patch-method.ps1" -ExtensionPath src -ModulePath "Catalog.Контрагенты.ObjectModule" -MethodName "ПриЗаписи" -InterceptorType Before
 ```
 
 ## Примеры

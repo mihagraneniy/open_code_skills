@@ -5,6 +5,9 @@ description: "Анализ расширения конфигурации 1С (CF
 
 # /cfe-diff - Анализ расширения конфигурации
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Анализирует расширение в двух режимах: обзор изменений (Mode A) или проверка переноса (Mode B).
 
 ## Параметры
@@ -18,7 +21,7 @@ description: "Анализ расширения конфигурации 1С (CF
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-cfe-diff/scripts/cfe-diff.ps1 -ExtensionPath src -ConfigPath C:\cfsrc\erp -Mode A
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/cfe-diff.ps1" -ExtensionPath src -ConfigPath C:\cfsrc\erp -Mode A
 ```
 
 ## Mode A - обзор расширения

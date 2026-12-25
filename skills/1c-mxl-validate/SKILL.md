@@ -5,6 +5,9 @@ description: "Валидация макета табличного докуме�
 
 # /mxl-validate - валидация макета табличного документа (MXL)
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Проверяет Template.xml на структурные ошибки: индексы, ссылки на палитры, диапазоны именованных областей и объединений.
 
 ## Параметры
@@ -18,7 +21,7 @@ description: "Валидация макета табличного докуме�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-mxl-validate/scripts/mxl-validate.ps1 -TemplatePath "Catalogs/Номенклатура/Templates/Макет"
-powershell.exe -NoProfile -File skills/1c-mxl-validate/scripts/mxl-validate.ps1 -TemplatePath "src/МояОбработка/Templates/ПечатнаяФорма"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/mxl-validate.ps1" -TemplatePath "Catalogs/Номенклатура/Templates/Макет"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/mxl-validate.ps1" -TemplatePath "src/МояОбработка/Templates/ПечатнаяФорма"
 ```
 

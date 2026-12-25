@@ -5,6 +5,9 @@ description: "Компиляция схемы компоновки данных 
 
 # /skd-compile - генерация СКД из JSON DSL
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Принимает JSON-определение схемы компоновки данных → генерирует Template.xml (DataCompositionSchema).
 
 ## Параметры и команда
@@ -17,10 +20,10 @@ description: "Компиляция схемы компоновки данных 
 
 ```powershell
 # Из файла
-powershell.exe -NoProfile -File skills/1c-skd-compile/scripts/skd-compile.ps1 -DefinitionFile "<json>" -OutputPath "<Template.xml>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-compile.ps1" -DefinitionFile "<json>" -OutputPath "<Template.xml>"
 
 # Из строки (без промежуточного файла)
-powershell.exe -NoProfile -File skills/1c-skd-compile/scripts/skd-compile.ps1 -Value '<json-string>' -OutputPath "<Template.xml>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-compile.ps1" -Value '<json-string>' -OutputPath "<Template.xml>"
 ```
 
 ## JSON DSL - краткий справочник

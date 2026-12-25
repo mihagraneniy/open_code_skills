@@ -5,6 +5,9 @@ description: "Анализ структуры схемы компоновки д
 
 # /skd-info - Анализ схемы компоновки данных
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Читает Template.xml схемы компоновки данных (СКД) и выводит компактную сводку. Заменяет необходимость читать тысячи строк XML.
 
 ## Параметры и команда
@@ -20,7 +23,7 @@ description: "Анализ структуры схемы компоновки д
 | `OutFile` | Записать результат в файл (UTF-8 BOM) |
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-skd-info/scripts/skd-info.ps1 -TemplatePath "<путь>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-info.ps1" -TemplatePath "<путь>"
 ```
 
 С указанием режима:

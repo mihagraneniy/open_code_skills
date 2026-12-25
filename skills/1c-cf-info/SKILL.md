@@ -5,6 +5,9 @@ description: "Анализ структуры конфигурации 1С - с�
 
 # /cf-info - Структура конфигурации 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Читает Configuration.xml из выгрузки конфигурации и выводит компактное описание структуры.
 
 ## Параметры и команда
@@ -17,7 +20,7 @@ description: "Анализ структуры конфигурации 1С - с�
 | `OutFile` | Записать результат в файл (UTF-8 BOM) |
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-cf-info/scripts/cf-info.ps1 -ConfigPath "<путь>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/cf-info.ps1" -ConfigPath "<путь>"
 ```
 
 ## Три режима

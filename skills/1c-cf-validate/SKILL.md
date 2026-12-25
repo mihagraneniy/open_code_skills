@@ -5,6 +5,9 @@ description: "Валидация конфигурации 1С. Использу�
 
 # /cf-validate - валидация конфигурации 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Проверяет Configuration.xml на структурные ошибки: XML well-formedness, InternalInfo, свойства, enum-значения, ChildObjects, DefaultLanguage, файлы языков, каталоги объектов. `version` файлов в `Ext/` сверяется с `Configuration.xml`.
 
 ## Параметры
@@ -19,6 +22,6 @@ description: "Валидация конфигурации 1С. Использу�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-cf-validate/scripts/cf-validate.ps1 -ConfigPath "upload/cfempty"
-powershell.exe -NoProfile -File skills/1c-cf-validate/scripts/cf-validate.ps1 -ConfigPath "upload/cfempty/Configuration.xml"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/cf-validate.ps1" -ConfigPath "upload/cfempty"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/cf-validate.ps1" -ConfigPath "upload/cfempty/Configuration.xml"
 ```

@@ -5,6 +5,9 @@ description: "Декомпиляция управляемой формы 1С (Fo
 
 # /form-decompile - Декомпилятор формы в DSL
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Принимает Form.xml управляемой формы 1С (формат выгрузки Конфигуратора) и генерирует JSON-определение в формате скила `1c-form-compile` (спецификация: `docs/form-dsl-spec.md`). Обратная операция к `/form-compile`.
 
 **Результат - ЧЕРНОВИК, а не гарантированный lossless round-trip.** Конструкции, которые DSL не выражает, помечаются ключом `_todo` (массив строк-пояснений) на уровне элемента и/или корня JSON и дублируются предупреждением `[TODO]` в консоль. Перед скармливанием результата `/form-compile` просмотреть черновик и разрешить все `_todo`.
@@ -25,13 +28,13 @@ description: "Декомпиляция управляемой формы 1С (Fo
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-form-decompile/scripts/form-decompile.ps1 -InputFile "<путь>/Form.xml" [-OutputFile "<путь>.json"]
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-decompile.ps1" -InputFile "<путь>/Form.xml" [-OutputFile "<путь>.json"]
 ```
 
 Альтернатива (Python, тот же алгоритм):
 
 ```bash
-python skills/1c-form-decompile/scripts/form-decompile.py -InputFile "<путь>/Form.xml" [-OutputFile "<путь>.json"]
+python "<SKILL_DIR>/scripts/form-decompile.py" -InputFile "<путь>/Form.xml" [-OutputFile "<путь>.json"]
 ```
 
 ## Коды возврата
@@ -79,15 +82,15 @@ python skills/1c-form-decompile/scripts/form-decompile.py -InputFile "<путь>
 Декомпиляция с выводом рядом с исходником (получится `Form.form.json`):
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-form-decompile/scripts/form-decompile.ps1 -InputFile "src/DataProcessors/Загрузка/Forms/Форма/Ext/Form.xml"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-decompile.ps1" -InputFile "src/DataProcessors/Загрузка/Forms/Форма/Ext/Form.xml"
 ```
 
 Декомпиляция в явный файл:
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-form-decompile/scripts/form-decompile.ps1 -InputFile "C:/dump/Форма/Ext/Form.xml" -OutputFile "C:/work/форма-черновик.json"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-decompile.ps1" -InputFile "C:/dump/Форма/Ext/Form.xml" -OutputFile "C:/work/форма-черновик.json"
 ```
 
 ## JSON-схема DSL
 
-Полная спецификация формата: **`docs/form-dsl-spec.md`** (прочитать через ). Справка по потреблению DSL - `skills/1c-form-compile/SKILL.md`.
+Полная спецификация формата: **`<SKILL_DIR>/../../docs/form-dsl-spec.md`**. Справка по потреблению DSL - `<SKILL_DIR>/../1c-form-compile/SKILL.md`.

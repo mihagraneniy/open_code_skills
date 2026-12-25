@@ -5,6 +5,9 @@ description: "Валидация объекта метаданных 1С. Исп
 
 # /meta-validate - валидация объекта метаданных 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Проверяет XML объекта метаданных из выгрузки конфигурации на структурные ошибки.
 
 ## Параметры
@@ -20,8 +23,8 @@ description: "Валидация объекта метаданных 1С. Исп
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-meta-validate/scripts/meta-validate.ps1 -ObjectPath "Catalogs/Номенклатура/Номенклатура.xml"
-powershell.exe -NoProfile -File skills/1c-meta-validate/scripts/meta-validate.ps1 -ObjectPath "Catalogs/Банки|Documents/Заказ"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/meta-validate.ps1" -ObjectPath "Catalogs/Номенклатура/Номенклатура.xml"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/meta-validate.ps1" -ObjectPath "Catalogs/Банки|Documents/Заказ"
 ```
 
 ## Сверка ссылочных типов (проверка 16)
@@ -50,6 +53,6 @@ powershell.exe -NoProfile -File skills/1c-meta-validate/scripts/meta-validate.ps
 пропуска.
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile .cache/index.json
-python skills/1c-meta-validate/scripts/meta-validate.py -ObjectPath src/Catalogs/Контрагенты.xml -IndexPath .cache/index.json
+python "<SKILL_DIR>/../1c-config-index/scripts/config-index.py" -ConfigPath src -OutFile .cache/index.json
+python "<SKILL_DIR>/scripts/meta-validate.py" -ObjectPath src/Catalogs/Контрагенты.xml -IndexPath .cache/index.json
 ```

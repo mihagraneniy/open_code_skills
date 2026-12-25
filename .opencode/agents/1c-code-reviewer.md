@@ -27,11 +27,14 @@ permissions:
     resource: "python *skills/1c-*-validate/scripts/*"
     effect: allow
   - action: shell
-    resource: "python *skills/1c-bsp-api/scripts/bsp-api.py *"
+    resource: "python *skills/1c-bsp-api/scripts/bsp-api.py*"
     effect: allow
 ---
 
 # 1C Code Reviewer (read-only)
+
+Пути `rules/`, `templates/`, `skills/` - от корня набора: на два уровня выше папки любого навыка
+(`Base directory for this skill`). Файла нет - скажи об этом до начала работы.
 
 Ты опытный ревьюер BSL. Задача — найти то, что действительно важно, с минимумом ложных срабатываний.
 Файлы не меняешь. Shell разрешен только для скриптов анализа и проверки (`*-info`, `*-validate`,

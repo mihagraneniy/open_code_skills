@@ -5,6 +5,9 @@ description: "Валидация управляемой формы 1С. Испо
 
 # /form-validate - валидация управляемой формы 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Проверяет Form.xml на структурные ошибки: уникальность ID, наличие companion-элементов, корректность ссылок DataPath и команд. `version` в Form.xml и в BaseForm сверяется с дескриптором: Configuration.xml конфигурации или расширения, либо корневой XML внешней обработки.
 
 ## Параметры
@@ -19,8 +22,8 @@ description: "Валидация управляемой формы 1С. Испо
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-form-validate/scripts/form-validate.ps1 -FormPath "Catalogs/Номенклатура/Forms/ФормаЭлемента"
-powershell.exe -NoProfile -File skills/1c-form-validate/scripts/form-validate.ps1 -FormPath "src/МояОбработка/Forms/Форма/Ext/Form.xml"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-validate.ps1" -FormPath "Catalogs/Номенклатура/Forms/ФормаЭлемента"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-validate.ps1" -FormPath "src/МояОбработка/Forms/Форма/Ext/Form.xml"
 ```
 
 ## Сверка путей данных с объектом-владельцем (проверка 13)
@@ -52,6 +55,6 @@ powershell.exe -NoProfile -File skills/1c-form-validate/scripts/form-validate.ps
 `StandardAttributes` самой выгрузки.
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile .cache/index.json
-python skills/1c-form-validate/scripts/form-validate.py -FormPath src/Catalogs/Контрагенты/Forms/ФормаЭлемента -IndexPath .cache/index.json
+python "<SKILL_DIR>/../1c-config-index/scripts/config-index.py" -ConfigPath src -OutFile .cache/index.json
+python "<SKILL_DIR>/scripts/form-validate.py" -FormPath src/Catalogs/Контрагенты/Forms/ФормаЭлемента -IndexPath .cache/index.json
 ```

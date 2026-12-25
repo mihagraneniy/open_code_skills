@@ -5,6 +5,9 @@ description: "Индекс XML-выгрузки конфигурации 1С в 
 
 # /config-index - индекс конфигурации 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Один проход по выгрузке, на выходе один JSON. Индекс отвечает на вопрос "что вообще есть в этой
 конфигурации и из чего оно состоит" - и тем самым дает остальным навыкам то, чего им не хватало:
 возможность проверить объект не сам по себе, а против остальной конфигурации.
@@ -26,11 +29,11 @@ description: "Индекс XML-выгрузки конфигурации 1С в 
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File "skills/1c-config-index/scripts/config-index.ps1" -ConfigPath "src" -OutFile "index.json"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/config-index.ps1" -ConfigPath "src" -OutFile "index.json"
 ```
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile index.json
+python "<SKILL_DIR>/scripts/config-index.py" -ConfigPath src -OutFile index.json
 ```
 
 ## Точечный запрос
@@ -39,11 +42,11 @@ python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile i
 такое имя. Отвечает без обхода выгрузки - читает только файл индекса.
 
 ```powershell
-powershell.exe -NoProfile -File "skills/1c-config-index/scripts/config-index.ps1" -IndexPath "index.json" -Object "Catalog.Контрагенты"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/config-index.ps1" -IndexPath "index.json" -Object "Catalog.Контрагенты"
 ```
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -IndexPath index.json -Find "Номенкл"
+python "<SKILL_DIR>/scripts/config-index.py" -IndexPath index.json -Find "Номенкл"
 ```
 
 | Запрос | Вывод | Код возврата |
@@ -127,7 +130,7 @@ python skills/1c-config-index/scripts/config-index.py -IndexPath index.json -Fin
 превратил бы валидацию большой конфигурации в неприемлемо долгую.
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile .cache/config-index.json
+python "<SKILL_DIR>/scripts/config-index.py" -ConfigPath src -OutFile .cache/config-index.json
 # дальше этот файл отдается навыкам-проверкам параметром -IndexPath
 ```
 

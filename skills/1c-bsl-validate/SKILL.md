@@ -5,6 +5,9 @@ description: "Проверка вызовов общих модулей в BSL �
 
 # /bsl-validate - вызовы общих модулей против выгрузки, lint по каталогу дефектов
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Отвечает на один вопрос: вызванный метод общего модуля вообще существует и экспортный ли он.
 Переименовали метод или сняли `Экспорт` - вызовы в других модулях об этом не узнают до запуска.
 
@@ -28,12 +31,12 @@ description: "Проверка вызовов общих модулей в BSL �
 ## Команда
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile .cache/index.json
-python skills/1c-bsl-validate/scripts/bsl-validate.py -ModulePath src -IndexPath .cache/index.json
+python "<SKILL_DIR>/../1c-config-index/scripts/config-index.py" -ConfigPath src -OutFile .cache/index.json
+python "<SKILL_DIR>/scripts/bsl-validate.py" -ModulePath src -IndexPath .cache/index.json
 ```
 
 ```powershell
-powershell.exe -NoProfile -File "skills/1c-bsl-validate/scripts/bsl-validate.ps1" -ModulePath "src" -IndexPath ".cache/index.json"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/bsl-validate.ps1" -ModulePath "src" -IndexPath ".cache/index.json"
 ```
 
 ## Основная проверка: метод общего модуля
@@ -92,8 +95,8 @@ powershell.exe -NoProfile -File "skills/1c-bsl-validate/scripts/bsl-validate.ps1
 каталога дефектов; фикстуры карточек (`tests/catalog/<ИД>`) задают ожидаемые строки.
 
 ```bash
-python skills/1c-bsl-validate/scripts/bsl-validate.py -ModulePath src -Catalog
-python skills/1c-bsl-validate/scripts/bsl-validate.py -ModulePath src -Catalog -RuleId TXN-01 -Json
+python "<SKILL_DIR>/scripts/bsl-validate.py" -ModulePath src -Catalog
+python "<SKILL_DIR>/scripts/bsl-validate.py" -ModulePath src -Catalog -RuleId TXN-01 -Json
 ```
 
 | Параметр | Обяз. | Описание |

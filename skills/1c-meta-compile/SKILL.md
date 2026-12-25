@@ -5,6 +5,9 @@ description: "Создать объект метаданных 1С. Исполь
 
 # /meta-compile - генерация объектов метаданных из JSON DSL
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Принимает JSON-определение объекта метаданных → генерирует XML + модули в структуре выгрузки конфигурации + регистрирует в Configuration.xml.
 
 ## Порядок работы
@@ -17,7 +20,7 @@ description: "Создать объект метаданных 1С. Исполь
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-meta-compile/scripts/meta-compile.ps1 -JsonPath "<json>" -OutputDir "<ConfigDir>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/meta-compile.ps1" -JsonPath "<json>" -OutputDir "<ConfigDir>"
 ```
 
 | Параметр | Описание |

@@ -5,6 +5,9 @@ description: "Добавить макет к объекту 1С (обработ�
 
 # /template-add - Добавление макета
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Создает макет указанного типа и регистрирует его в корневом XML объекта.
 
 ## Usage
@@ -25,7 +28,7 @@ description: "Добавить макет к объекту 1С (обработ�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-template-add/scripts/add-template.ps1 -ObjectName "<ObjectName>" -TemplateName "<TemplateName>" -TemplateType "<TemplateType>" [-Synonym "<Synonym>"] [-SrcDir "<SrcDir>"] [-SetMainSKD]
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/add-template.ps1" -ObjectName "<ObjectName>" -TemplateName "<TemplateName>" -TemplateType "<TemplateType>" [-Synonym "<Synonym>"] [-SrcDir "<SrcDir>"] [-SetMainSKD]
 ```
 
 ## Пример
@@ -33,7 +36,7 @@ powershell.exe -NoProfile -File skills/1c-template-add/scripts/add-template.ps1 
 Добавить основную СКД к отчету в расширении:
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-template-add/scripts/add-template.ps1 -ObjectName "ОтчетПродажи" -TemplateName "ОсновнаяСхемаКомпоновкиДанных" -TemplateType "DataCompositionSchema" -SrcDir "src/cfe/МоеРасширение/Reports"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/add-template.ps1" -ObjectName "ОтчетПродажи" -TemplateName "ОсновнаяСхемаКомпоновкиДанных" -TemplateType "DataCompositionSchema" -SrcDir "src/cfe/МоеРасширение/Reports"
 ```
 
 ## Маппинг типов

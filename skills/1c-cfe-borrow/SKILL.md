@@ -5,6 +5,9 @@ description: "Заимствование объектов из конфигур�
 
 # /cfe-borrow - Заимствование объектов из конфигурации
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Заимствует объекты из основной конфигурации в расширение. Создает XML-файлы с `ObjectBelonging=Adopted` и `ExtendedConfigurationObject`, добавляет запись в ChildObjects расширения.
 
 ## Предусловие
@@ -70,7 +73,7 @@ description: "Заимствование объектов из конфигур�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-cfe-borrow/scripts/cfe-borrow.ps1 -ExtensionPath src -ConfigPath C:\cfsrc\erp -Object "Catalog.Контрагенты"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/cfe-borrow.ps1" -ExtensionPath src -ConfigPath C:\cfsrc\erp -Object "Catalog.Контрагенты"
 ```
 
 ## Примеры

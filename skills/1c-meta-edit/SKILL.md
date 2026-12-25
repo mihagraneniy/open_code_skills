@@ -5,6 +5,9 @@ description: "Точечное редактирование объекта ме�
 
 # /meta-edit - точечное редактирование метаданных 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Атомарные операции модификации существующих XML объектов метаданных.
 
 ## Команда
@@ -12,13 +15,13 @@ description: "Точечное редактирование объекта ме�
 ### Inline mode (простые операции)
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-meta-edit/scripts/meta-edit.ps1 -ObjectPath "<path>" -Operation <op> -Value "<val>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/meta-edit.ps1" -ObjectPath "<path>" -Operation <op> -Value "<val>"
 ```
 
 ### JSON mode (сложные/комбинированные)
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-meta-edit/scripts/meta-edit.ps1 -DefinitionFile "<json>" -ObjectPath "<path>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/meta-edit.ps1" -DefinitionFile "<json>" -ObjectPath "<path>"
 ```
 
 | Параметр | Описание |

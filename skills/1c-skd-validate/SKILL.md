@@ -5,6 +5,9 @@ description: "Валидация схемы компоновки данных 1�
 
 # /skd-validate - валидация СКД (DataCompositionSchema)
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Проверяет структурную корректность Template.xml схемы компоновки данных. Выявляет ошибки формата, битые ссылки, дубликаты имен.
 
 ## Параметры
@@ -20,8 +23,8 @@ description: "Валидация схемы компоновки данных 1�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-skd-validate/scripts/skd-validate.ps1 -TemplatePath "src/МойОтчет/Templates/ОсновнаяСхема"
-powershell.exe -NoProfile -File skills/1c-skd-validate/scripts/skd-validate.ps1 -TemplatePath "Catalogs/Номенклатура/Templates/СКД/Ext/Template.xml"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-validate.ps1" -TemplatePath "src/МойОтчет/Templates/ОсновнаяСхема"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-validate.ps1" -TemplatePath "Catalogs/Номенклатура/Templates/СКД/Ext/Template.xml"
 ```
 
 ## Сверка наборов данных с конфигурацией
@@ -41,6 +44,6 @@ powershell.exe -NoProfile -File skills/1c-skd-validate/scripts/skd-validate.ps1 
 навыке `1c-query-validate`.
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile .cache/index.json
-python skills/1c-skd-validate/scripts/skd-validate.py -TemplatePath src/Reports/Продажи/Templates/Схема/Ext/Template.xml -IndexPath .cache/index.json
+python "<SKILL_DIR>/../1c-config-index/scripts/config-index.py" -ConfigPath src -OutFile .cache/index.json
+python "<SKILL_DIR>/scripts/skd-validate.py" -TemplatePath src/Reports/Продажи/Templates/Схема/Ext/Template.xml -IndexPath .cache/index.json
 ```

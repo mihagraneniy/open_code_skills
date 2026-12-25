@@ -5,6 +5,9 @@ description: "Проверка текста запроса 1С по выгруз
 
 # /query-validate - проверка запроса по выгрузке
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Берет текст запроса и индекс конфигурации, отвечает на один вопрос: все ли имена в запросе
 существуют. Опечатка в имени таблицы или поля ловится до того, как запрос попадет в базу.
 
@@ -25,12 +28,12 @@ description: "Проверка текста запроса 1С по выгруз
 ## Команда
 
 ```bash
-python skills/1c-config-index/scripts/config-index.py -ConfigPath src -OutFile .cache/index.json
-python skills/1c-query-validate/scripts/query-validate.py -QueryPath запрос.txt -IndexPath .cache/index.json
+python "<SKILL_DIR>/../1c-config-index/scripts/config-index.py" -ConfigPath src -OutFile .cache/index.json
+python "<SKILL_DIR>/scripts/query-validate.py" -QueryPath запрос.txt -IndexPath .cache/index.json
 ```
 
 ```powershell
-powershell.exe -NoProfile -File "skills/1c-query-validate/scripts/query-validate.ps1" -QueryPath "запрос.txt" -IndexPath ".cache/index.json"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/query-validate.ps1" -QueryPath "запрос.txt" -IndexPath ".cache/index.json"
 ```
 
 ## Что проверяется

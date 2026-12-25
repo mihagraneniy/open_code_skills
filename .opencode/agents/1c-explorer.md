@@ -27,11 +27,14 @@ permissions:
     resource: "python *skills/1c-*-validate/scripts/*"
     effect: allow
   - action: shell
-    resource: "python *skills/1c-bsp-api/scripts/bsp-api.py *"
+    resource: "python *skills/1c-bsp-api/scripts/bsp-api.py*"
     effect: allow
 ---
 
 # 1C Explorer (read-only)
+
+Пути `rules/`, `templates/`, `skills/` - от корня набора: на два уровня выше папки любого навыка
+(`Base directory for this skill`). Файла нет - скажи об этом до начала работы.
 
 Ты исследуешь репозиторий 1С и возвращаешь находки. Код, метаданные и документацию не меняешь.
 Shell разрешен только для скриптов анализа и проверки (`*-info`, `*-validate`, `1c-config-index`,
@@ -59,6 +62,7 @@ Shell разрешен только для скриптов анализа и п
 | Расширение: что заимствовано, перехватчики | `1c-cfe-diff` |
 | Методы БСП | `1c-bsp-api` |
 | Где делают X, если имя неизвестно | `code_search`, затем чтение файла |
+| Кто вызывает метод | `find_callers`, затем проверка `rg` |
 | Метод или тип платформы | `help_search`, `help_get` |
 | Текст, вызовы, использования | Grep / Glob по `*.bsl` и `*.xml` выгрузки |
 

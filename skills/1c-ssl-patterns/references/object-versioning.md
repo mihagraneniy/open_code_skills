@@ -162,5 +162,5 @@
 ## Проверка перед использованием
 
 ```bash
-python skills/1c-bsp-api/scripts/bsp-api.py check ВерсионированиеОбъектов.ВключитьВерсионированиеОбъекта
+python "<SKILL_DIR>/../1c-bsp-api/scripts/bsp-api.py" check ВерсионированиеОбъектов.ВключитьВерсионированиеОбъекта
 ```

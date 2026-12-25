@@ -23,7 +23,7 @@ Git-репозиторий, в котором агенты OpenCode **накап
 ```
 .
 ├── opencode.jsonc              # подключение skills, постоянных правил и MCP-сервера onec
-├── AGENTS.md                   # правила для агентов + маршрутизатор задач 1С
+├── AGENTS.md                   # правила для агентов этого репозитория
 ├── .opencode/agents/           # субагенты 1С (explorer, analyst, developer, code-reviewer, performance-optimizer)
 ├── skills/                     # Skills OpenCode (ID = имя папки)
 │   ├── pattern-miner/SKILL.md
@@ -58,7 +58,7 @@ Git-репозиторий, в котором агенты OpenCode **накап
 
 Набор для анализа и разработки на 1С:Предприятие 8.3: метаданные, формы, код, запросы, СКД,
 макеты и печатные формы. Работает **по XML-выгрузке конфигурации** — без EDT, 1С:Напарника,
-платформы и базы. Проверку BSL, справку платформы и поиск по коду добавляет MCP-сервер
+платформы и базы. Проверку BSL, справку платформы, поиск по коду и вызовам добавляет MCP-сервер
 [onec-mcp](https://github.com/mihagraneniy/mcp_for_opencode_bsl). Деплой (базы, сборка EPF/ERF, хранилище, веб-публикация) в набор не входит.
 
 Требования: Windows PowerShell 5.1+ (скрипты навыков). Python 3 — для Python-портов и `1c-bsp-api`.
@@ -71,7 +71,7 @@ Git-репозиторий, в котором агенты OpenCode **накап
 | Запись | `1c-meta-compile`, `1c-meta-edit`, `1c-form-compile`, `1c-form-decompile`, `1c-form-edit`, `1c-form-add`, `1c-skd-compile`, `1c-skd-decompile`, `1c-skd-edit`, `1c-mxl-compile`, `1c-mxl-decompile`, `1c-template-add`, `1c-cfe-borrow`, `1c-cfe-patch-method` |
 | Проверка | `1c-bsl-check` (BSL LS), `1c-meta-validate`, `1c-cf-validate`, `1c-form-validate`, `1c-skd-validate`, `1c-mxl-validate`, `1c-query-validate`, `1c-bsl-validate`, `1c-code-review` |
 
-Какой навык и какие правила брать под задачу — таблица «Маршрутизатор» в `AGENTS.md`.
+Какой навык и какие правила брать под задачу — таблица «Маршрутизатор» в `rules/workflow/1c-framework.md`.
 Источники, лицензии и что изменено — `vendor/NOTICE.md`.
 
 ### Сервер onec-mcp
@@ -79,7 +79,6 @@ Git-репозиторий, в котором агенты OpenCode **накап
 Подключен в `opencode.jsonc` по адресу `http://127.0.0.1:8000/mcp`. Установка — по `INSTALL.md` его
 репозитория. Чтобы диагностики совпадали с каталогом ревью, положите содержимое
 `skills/1c-code-review/assets/bsl-ls-gate.json` в `config/bsl-language-server.json` сервера.
-Подключаете навыки к другому проекту — перенесите туда и раздел `mcp` из `opencode.jsonc`.
 
 Сервер необязателен: без него навыки работают, а синтаксис BSL и вызовы платформы агент указывает в
 «Не проверено».
@@ -124,32 +123,50 @@ python -X utf8 scripts/test_kms.py                     # автотест (во 
    ```
    Относительный путь резолвится от рабочей директории, из которой запущен OpenCode, поэтому запускайте OpenCode из корня репозитория (или укажите абсолютный путь).
 
-2. **Глобально для всех проектов** — добавьте в `~/.config/opencode/opencode.json` абсолютный путь к папке `skills` вашей копии репозитория:
-   ```json
-   { "skills": ["<путь-к-репозиторию>/skills"] }
-   ```
-   Ограничение: KMS-скиллы (`pattern-miner`, `quality-reviewer`, `skill-creator`, `output-standardizer`) работают с файлами этого репозитория (`scripts/kms.py`, `standards/`, `patterns/`, `templates/`). В другом проекте агент должен вызывать `python -X utf8 <путь-к-репозиторию>/scripts/kms.py ...` — скрипт сам находит корень KMS по своему расположению. `grill-me` от репозитория не зависит и работает где угодно.
+2. **Для других проектов** — см. ниже: навыки, правила и сервер подключаются из любой папки.
 
 3. **Проверка**: в новой сессии OpenCode список навыков должен содержать `pattern-miner`, `skill-creator`, `output-standardizer`, `quality-reviewer`, `grill-me` и навыки `1c-*` (например, `1c-config-index`, `1c-skd-info`). Если сессия была открыта до создания файлов — перезапустите OpenCode или откройте новую сессию из папки репозитория.
 
 4. **Правила для агентов** — `AGENTS.md` в корне подхватывается автоматически (инструкции проекта).
 
-### Для другого проекта
+### Для других проектов
 
-Skill'ы по умолчанию **не видны** в других проектах — подключение ограничено рабочей директорией, указанной в `skills`. Варианты:
+Навыки не зависят от рабочей папки: путь к своим файлам они берут из строки `Base directory for this skill`,
+которую печатает OpenCode. Репозиторий копируется целиком, потому что навыкам нужны соседние папки
+`rules/`, `docs/` и `templates/`.
 
-- **Вариант А (глобально, все проекты).** В `~/.config/opencode/opencode.json`:
-  ```json
-  { "skills": ["C:/Users/zhirnovaiu/Documents/Проект по умолчанию/skills"] }
-  ```
-  Просканированы будут только 4 базовых навыка (`pattern-miner`, `skill-creator`, `output-standardizer`, `quality-reviewer`). `AGENTS.md`, `standards/` и `scripts/kms.py` при этом в другой проект не попадают.
-- **Вариант Б (только один проект).** В `opencode.json` нужного проекта — тот же абсолютный путь, например:
-  ```json
-  { "skills": ["C:/Users/zhirnovaiu/Documents/Проект по умолчанию/skills"] }
-  ```
-- **Полный набор (стандарты, шаблоны, CLI).** Склонируйте репозиторий внутрь проекта (подпапка, например `kms/`) и укажите `skills` на `<проект>/kms/skills`; `AGENTS.md` репозитория добавьте в инструкции проекта или скопируйте нужное. Тогда команды `python -X utf8 kms/scripts/kms.py …` работают с данными проекта.
+1. В `~/.config/opencode/opencode.jsonc` (все проекты) или в `opencode.jsonc` нужного проекта:
+   ```jsonc
+   {
+     "$schema": "https://opencode.ai/config.json",
+     "skills": ["<путь-к-репозиторию>/skills"],
+     "instructions": [
+       "<путь-к-репозиторию>/rules/workflow/1c-framework.md",
+       "<путь-к-репозиторию>/rules/performance/anti_patterns.md",
+       "<путь-к-репозиторию>/rules/workflow/1c-cyrillic-windows.md"
+     ],
+     "mcp": {
+       "servers": {
+         "onec": {
+           "type": "remote",
+           "url": "http://127.0.0.1:8000/mcp",
+           "codemode": false,
+           "timeout": { "execution": 300000 }
+         }
+       }
+     }
+   }
+   ```
+   Путь — полный, с прямыми чертами: `C:/work/open_code_skills`. Относительный путь OpenCode считает от
+   рабочей папки.
+2. Агентов `1c-*` скопируйте в `~/.config/opencode/agents/` и повторяйте это после обновления репозитория:
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME/.config/opencode/agents" | Out-Null; Copy-Item "<путь-к-репозиторию>/.opencode/agents/1c-*.md" "$HOME/.config/opencode/agents/"
+   ```
+3. Откройте новую сессию в папке проекта и попросите разобрать любой объект выгрузки. Команда агента должна
+   содержать полный путь к скрипту.
 
-Пример проверки на другом проекте (с отдельным сервером): `GET /api/skill?location.directory=<другой_проект>` в логах показывает только глобальные и проектные источники — наши навыки отсутствуют, пока путь не прописан. После добавления пути они появляются без перезапуска OpenCode.
+KMS-навыки из другого проекта пишут наблюдения и стандарты в этот репозиторий, а не в проект.
 
 ## Демонстрация полного цикла
 

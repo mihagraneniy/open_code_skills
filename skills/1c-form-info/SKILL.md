@@ -5,12 +5,15 @@ description: "Анализ структуры управляемой формы 
 
 # /form-info - Компактная сводка формы
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Читает Form.xml и выводит дерево элементов, реквизиты с типами, команды, события. Заменяет чтение тысяч строк XML.
 
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-form-info/scripts/form-info.ps1 -FormPath "<путь к Form.xml>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-info.ps1" -FormPath "<путь к Form.xml>"
 ```
 
 ## Параметры

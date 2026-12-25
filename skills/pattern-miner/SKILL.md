@@ -5,9 +5,12 @@ description: "Обнаруживает повторяющиеся практик
 
 # Pattern Miner — обнаружение паттернов
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Ты — наблюдатель за собственной работой. Твоя задача — **не придумывать стандарты**, а замечать повторяющиеся практики и фиксировать их как кандидатов.
 
-> Все команды и пути — от корня KMS-репозитория (где лежат `scripts/kms.py` и `standards/`). Если OpenCode запущен в другом проекте, вызывай `python -X utf8 <путь-к-KMS>/scripts/kms.py ...`.
+> Все команды и пути — от корня KMS-репозитория `<SKILL_DIR>/../..` (где лежат `scripts/kms.py` и `standards/`). Если OpenCode запущен в другом проекте, вызывай `python -X utf8 <путь-к-KMS>/scripts/kms.py ...`.
 
 ## Когда использовать
 
@@ -20,14 +23,14 @@ description: "Обнаруживает повторяющиеся практик
 
 1. **Проверь, нет ли уже такого паттерна** — обязательно до создания нового:
    ```
-   python -X utf8 scripts/kms.py similar "<краткое описание практики>"
+   python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" similar "<краткое описание практики>"
    ```
    - Если найден похожий паттерн (approved/candidate) — не создавай дубликат, а добавь наблюдение к нему (шаг 3).
    - Если найден похожий rejected (`similar` показывает причину отклонения) — не предлагай снова без новых оснований. Наблюдение к отклонённому паттерну добавляется только с `--force` и только если основания действительно новые.
 
 2. **Новый паттерн** (только если `similar` не нашёл совпадений):
    ```
-   python -X utf8 scripts/kms.py observe \
+   python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" observe \
      --title "<краткое название>" \
      --description "<что повторяется и почему это важно>" \
      --signature "<слово1>" --signature "<слово2>" \
@@ -39,7 +42,7 @@ description: "Обнаруживает повторяющиеся практик
 
 3. **Повторное наблюдение**:
    ```
-   python -X utf8 scripts/kms.py observe PAT-YYYY-NNN \
+   python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" observe PAT-YYYY-NNN \
      --session "<id>" --note "<что произошло>" [--example "..."]
    ```
    При накоплении наблюдений из **3 разных сессий** (`--session`) паттерн автоматически становится `candidate` (переносится в `patterns/candidate/`). Повторы в одной сессии записываются, но независимыми не считаются — указывай настоящий id сессии, а не `manual`.
@@ -47,7 +50,7 @@ description: "Обнаруживает повторяющиеся практик
 
 4. **Предложение стандарта** (для `candidate`):
    ```
-   python -X utf8 scripts/kms.py propose PAT-YYYY-NNN
+   python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" propose PAT-YYYY-NNN
    ```
    Создаёт `standards/candidates/STD-XXX.md`. После этого передай кандидат в `quality-reviewer`.
 
@@ -58,7 +61,7 @@ description: "Обнаруживает повторяющиеся практик
    Основания: ...
    Область: ...
    Предложение: принять / отклонить / объединить с ... (укажи, с чем)
-   Утвердить: python -X utf8 scripts/kms.py approve PAT-YYYY-NNN --by <имя>
+   Утвердить: python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" approve PAT-YYYY-NNN --by <имя>
    ```
 
 ## Запреты

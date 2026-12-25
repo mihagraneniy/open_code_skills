@@ -161,5 +161,5 @@
 ## Проверка перед использованием
 
 ```bash
-python skills/1c-bsp-api/scripts/bsp-api.py check ПрефиксацияОбъектовКлиентСервер.НомерНаПечать
+python "<SKILL_DIR>/../1c-bsp-api/scripts/bsp-api.py" check ПрефиксацияОбъектовКлиентСервер.НомерНаПечать
 ```

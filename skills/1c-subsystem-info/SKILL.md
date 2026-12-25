@@ -5,6 +5,9 @@ description: "Анализ структуры подсистемы 1С из XML-
 
 # /subsystem-info - Структура подсистемы 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Читает XML подсистемы из выгрузки конфигурации 1С и выводит компактное описание структуры.
 
 ## Параметры и команда
@@ -18,7 +21,7 @@ description: "Анализ структуры подсистемы 1С из XML-
 | `OutFile` | Записать результат в файл (UTF-8 BOM) |
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-subsystem-info/scripts/subsystem-info.ps1 -SubsystemPath "<путь>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/subsystem-info.ps1" -SubsystemPath "<путь>"
 ```
 
 ## Пять режимов

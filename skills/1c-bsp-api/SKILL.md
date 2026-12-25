@@ -5,6 +5,9 @@ description: "Справочник программного интерфейса
 
 # Справочник API БСП
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Офлайн-справочник по программному интерфейсу БСП: 2624 метода в 284 модулях, 71 подсистема,
 версии 3.1.11 и 3.2.1. Собран из двух источников одновременно - структура и сигнатуры из
 документации, модули и экспортность из самой библиотеки. Каждая версия документации сведена со
@@ -22,7 +25,7 @@ description: "Справочник программного интерфейса
 `ФайловаяСистемаКлиентСервер`, `JSONСтрокой`, `Пользователи.СсылкаТекущегоПользователя`.
 
 ```bash
-python skills/1c-bsp-api/scripts/bsp-api.py check ФайловаяСистемаКлиентСервер.ПолучитьФайл
+python "<SKILL_DIR>/scripts/bsp-api.py" check ФайловаяСистемаКлиентСервер.ПолучитьФайл
 ```
 
 Код возврата 1, если вызова нет. При промахе инструмент подсказывает похожие имена - и по
@@ -63,19 +66,17 @@ python skills/1c-bsp-api/scripts/bsp-api.py check ФайловаяСистема
 ## Запросы
 
 ```bash
-B=skills/1c-bsp-api/scripts/bsp-api.py
-
-python $B find печать # поиск по имени, модулю, подсистеме, назначению
-python $B find "реквизит объект" # ищутся все слова запроса сразу, не подстрока
-python $B find файл --av T # только то, что доступно на тонком клиенте
-python $B show ОбщегоНазначения.ЗначениеРеквизитаОбъекта # карточка метода
-python $B show ЗначениеРеквизитаОбъекта # все модули, где есть метод с таким именем
-python $B module Пользователи # состав модуля целиком
-python $B modules контакт # какие вообще есть модули
-python $B subsystem печать # модули и механизмы подсистемы
-python $B overrides обновлен # переопределяемые обработчики под задачу
-python $B check Пользователи.ТекущийПользователь
-python $B stats # что вообще в справочнике
+python "<SKILL_DIR>/scripts/bsp-api.py" find печать # поиск по имени, модулю, подсистеме, назначению
+python "<SKILL_DIR>/scripts/bsp-api.py" find "реквизит объект" # ищутся все слова запроса сразу, не подстрока
+python "<SKILL_DIR>/scripts/bsp-api.py" find файл --av T # только то, что доступно на тонком клиенте
+python "<SKILL_DIR>/scripts/bsp-api.py" show ОбщегоНазначения.ЗначениеРеквизитаОбъекта # карточка метода
+python "<SKILL_DIR>/scripts/bsp-api.py" show ЗначениеРеквизитаОбъекта # все модули, где есть метод с таким именем
+python "<SKILL_DIR>/scripts/bsp-api.py" module Пользователи # состав модуля целиком
+python "<SKILL_DIR>/scripts/bsp-api.py" modules контакт # какие вообще есть модули
+python "<SKILL_DIR>/scripts/bsp-api.py" subsystem печать # модули и механизмы подсистемы
+python "<SKILL_DIR>/scripts/bsp-api.py" overrides обновлен # переопределяемые обработчики под задачу
+python "<SKILL_DIR>/scripts/bsp-api.py" check Пользователи.ТекущийПользователь
+python "<SKILL_DIR>/scripts/bsp-api.py" stats # что вообще в справочнике
 ```
 
 Общие ключи отбора: `--av`, `--sub <подсистема>`, `--version 3.2.1`, `--limit N`.
@@ -132,12 +133,12 @@ python $B stats # что вообще в справочнике
 
 ```bash
 python -m v8unpack -E 1Cv8.cf E:\bsp\3_2_1 --temp E:\bsp\_tmp # распаковать дистрибутив
-python skills/1c-bsp-api/scripts/bsp-build.py \
+python "<SKILL_DIR>/scripts/bsp-build.py" \
  --docs "3.1.11=E:\scrape\bsp3111doc" --docs "3.2.1=E:\scrape\bsp321doc" \
  --lib "3.1.11=E:\bsp\3_1_11" --lib "3.2.1=E:\bsp\3_2_1" \
- --purposes skills/1c-bsp-api/references/purposes.json \
- --out skills/1c-bsp-api/references/bsp-api.jsonl \
- --map skills/1c-bsp-api/references/subsystem-map.md
+ --purposes "<SKILL_DIR>/references/purposes.json" \
+ --out "<SKILL_DIR>/references/bsp-api.jsonl" \
+ --map "<SKILL_DIR>/references/subsystem-map.md"
 ```
 
 Формулировки назначения ведутся отдельно, в `references/purposes.json`: раздел `modules` и раздел

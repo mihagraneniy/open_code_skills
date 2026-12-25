@@ -5,6 +5,9 @@ description: "Добавление элементов, реквизитов и �
 
 # /form-edit - Редактирование формы
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Добавляет элементы, реквизиты и/или команды в существующий Form.xml. Автоматически выделяет ID из правильного пула, генерирует companion-элементы (ContextMenu, ExtendedTooltip, и др.) и обработчики событий.
 
 ## Использование
@@ -23,7 +26,7 @@ description: "Добавление элементов, реквизитов и �
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-form-edit/scripts/form-edit.ps1 -FormPath "<путь>" -JsonPath "<путь>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/form-edit.ps1" -FormPath "<путь>" -JsonPath "<путь>"
 ```
 
 ## JSON формат

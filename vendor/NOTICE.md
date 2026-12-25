@@ -18,6 +18,8 @@
 - **Навыки Ilias:** скрипты (`scripts/*.ps1`, `*.py`) не менялись. В `SKILL.md` убраны шаги с MCP,
   AI-EDT, Напарником и `execute_query`; ссылки на навыки вне набора помечены «в этот набор не входит».
   У `composing-1c-queries` исправлено пустое описание (`description: ">"`).
+- **Пути:** `skills/<навык>/...` в командах и ссылках заменены на `<SKILL_DIR>/...`, чтобы навыки работали
+  из любой рабочей папки; в `SKILL.md` добавлено пояснение.
 - **`1c-code-review`:** детекторы `code_review:*` дает BSL LS через onec-mcp, соответствие — в
   `references/bsl-ls-map.md`. Карточки каталога не менялись и упоминают EDT и Напарника: такие дефекты
   агент ищет чтением.
@@ -35,7 +37,8 @@
 
 ## Собственное
 
-`skills/1c-bsl-check`, `skills/1c-doc-structure`, `skills/1c-doc-terms`, `rules/workflow/onec-mcp.md` и
+`skills/1c-bsl-check`, `skills/1c-doc-structure`, `skills/1c-doc-terms`, `rules/workflow/onec-mcp.md`,
+`rules/workflow/1c-framework.md` и
 `skills/1c-code-review/references/bsl-ls-map.md` написаны для этого репозитория. Словарь `1c-doc-terms`
 частично собран из соответствий в скриптах набора Ilias.
 
@@ -54,7 +57,11 @@
 2. Сравнить скрипты навыков (`skills/<навык>/scripts`) — их можно заменять целиком.
 3. `SKILL.md` и правила переносить вручную: в них наши правки (см. «Что изменено»).
 4. Обновить коммит в таблице «Источники».
-5. Проверить, что не вернулись ссылки на сторонние MCP (свой сервер `onec` допустим):
+5. Проверить, что не вернулись пути от рабочей папки (вместо них — `<SKILL_DIR>/...`):
+   ```powershell
+   rg "(-File|python) .?skills/" skills rules
+   ```
+6. Проверить, что не вернулись ссылки на сторонние MCP (свой сервер `onec` допустим):
    ```powershell
    rg -i "mcp|naparnik|напарник|ai-edt|execute_query|validate_query" skills rules
    ```

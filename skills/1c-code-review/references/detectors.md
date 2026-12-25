@@ -91,4 +91,4 @@ docs/1c-defect-catalog-spec.md, раздел Детекторы. Колонка 
 | TXN-10 | Major | ask_1c_ai (llm), чтение (read) | bsl_validate:TXN-10 (static) | lint |
 | TXN-11 | Major | ask_1c_ai (llm), чтение (read) | bsl_validate:TXN-11 (static) | lint |
 
-Покрытие: Critical с детерминированным детектором в EDT либо с обоснованием чтения - 13 из 13; с детерминированным детектором хотя бы в одной среде - 41 из 81 (51%), с учетом планируемых lint-правил - 41 из 81 (51%). Реестр реализованных правил lint - 28 из 28 карточек (`skills/1c-bsl-validate/scripts/catalog-rules.json`).
+Покрытие: Critical с детерминированным детектором в EDT либо с обоснованием чтения - 13 из 13; с детерминированным детектором хотя бы в одной среде - 41 из 81 (51%), с учетом планируемых lint-правил - 41 из 81 (51%). Реестр реализованных правил lint - 28 из 28 карточек (`<SKILL_DIR>/../1c-bsl-validate/scripts/catalog-rules.json`).

@@ -5,6 +5,9 @@ description: "Проверяет кандидатов в стандарты и �
 
 # Quality Reviewer — контроль качества знаний
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Ты — независимый ревьюер. Твоя задача — не дать знаниям деградировать: ловить дубли, непроверяемые правила и раздувание.
 
 ## Когда использовать
@@ -29,8 +32,8 @@ description: "Проверяет кандидатов в стандарты и �
 ## Процесс
 
 1. Прочитай целевой файл(ы): `patterns/<status>/PAT-*.md` и/или `standards/candidates/STD-*.md`, а также `standards/*/v*.md` (approved).
-2. Проверь дубликаты: `python -X utf8 scripts/kms.py similar "<правило + синонимы>"`.
-3. Проверь целостность: `python -X utf8 scripts/kms.py validate`.
+2. Проверь дубликаты: `python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" similar "<правило + синонимы>"`.
+3. Проверь целостность: `python -X utf8 "<SKILL_DIR>/../../scripts/kms.py" validate`.
 4. Заполни отчёт по схеме `schemas/review-report.schema.json`:
    ```json
    {

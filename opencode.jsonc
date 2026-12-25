@@ -16,9 +16,10 @@
       }
     }
   },
-  // Постоянно загружаемые правила 1С. Остальные правила агент читает по таблице в AGENTS.md,
+  // Постоянно загружаемые правила 1С. Остальные правила агент читает по таблице в 1c-framework.md,
   // чтобы не держать в контексте всё сразу.
   "instructions": [
+    "rules/workflow/1c-framework.md",
     "rules/performance/anti_patterns.md",
     "rules/workflow/1c-cyrillic-windows.md"
   ]

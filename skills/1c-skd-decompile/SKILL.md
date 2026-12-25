@@ -5,6 +5,9 @@ description: "Декомпиляция схемы компоновки данн�
 
 # /skd-decompile - Декомпилятор СКД в JSON DSL
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Принимает XML схемы компоновки данных (корневой элемент `DataCompositionSchema`; в выгрузке EDT/Конфигуратора это обычно `Template.xml` макета) и генерирует JSON-черновик в формате DSL скила `/skd-compile`. Обратная операция к `/skd-compile`.
 
 **ВАЖНО: результат - ЧЕРНОВИК**, не гарантированный lossless round-trip. Перед компиляцией через `/skd-compile` обязательно просмотреть JSON и разрешить все маркеры `_todo`.
@@ -18,7 +21,7 @@ description: "Декомпиляция схемы компоновки данн�
 ## Команда
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-skd-decompile/scripts/skd-decompile.ps1 -InputFile "<путь>/Template.xml" [-OutputFile "<путь>.skd.json"]
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-decompile.ps1" -InputFile "<путь>/Template.xml" [-OutputFile "<путь>.skd.json"]
 ```
 
 ## Параметры
@@ -60,18 +63,18 @@ powershell.exe -NoProfile -File skills/1c-skd-decompile/scripts/skd-decompile.ps
 
 ```powershell
 # Декомпиляция макета отчета, JSON рядом (Template.skd.json)
-powershell.exe -NoProfile -File skills/1c-skd-decompile/scripts/skd-decompile.ps1 -InputFile "src/Reports/Продажи/Templates/ОсновнаяСхемаКомпоновкиДанных/Ext/Template.xml"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-decompile.ps1" -InputFile "src/Reports/Продажи/Templates/ОсновнаяСхемаКомпоновкиДанных/Ext/Template.xml"
 
 # Явный путь вывода
-powershell.exe -NoProfile -File skills/1c-skd-decompile/scripts/skd-decompile.ps1 -InputFile "C:/tmp/Schema.xml" -OutputFile "C:/tmp/schema-draft.json"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/skd-decompile.ps1" -InputFile "C:/tmp/Schema.xml" -OutputFile "C:/tmp/schema-draft.json"
 ```
 
 Альтернатива (Python, тот же алгоритм):
 
 ```
-python skills/1c-skd-decompile/scripts/skd-decompile.py -InputFile "<путь>/Template.xml" [-OutputFile "<путь>.skd.json"]
+python "<SKILL_DIR>/scripts/skd-decompile.py" -InputFile "<путь>/Template.xml" [-OutputFile "<путь>.skd.json"]
 ```
 
 ## JSON-схема DSL
 
-Полная спецификация целевого формата: **`docs/skd-dsl-spec.md`** (прочитать через ). Краткий справочник - в `skills/1c-skd-compile/SKILL.md`.
+Полная спецификация целевого формата: **`<SKILL_DIR>/../1c-skd-compile/docs/skd-dsl-spec.md`**. Краткий справочник - в `<SKILL_DIR>/../1c-skd-compile/SKILL.md`.

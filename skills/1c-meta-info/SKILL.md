@@ -5,6 +5,9 @@ description: "Анализ структуры объекта метаданны�
 
 # /meta-info - Структура объекта метаданных 1С
 
+> `<SKILL_DIR>` - папка этого навыка: OpenCode печатает ее в строке `Base directory for this skill`.
+> Подставь полный путь, кавычки сохрани. Рабочую папку не меняй: остальные пути считаются от нее.
+
 Читает XML объекта метаданных из выгрузки конфигурации 1С и выводит компактное описание структуры.
 
 ## Параметры и команда
@@ -18,7 +21,7 @@ description: "Анализ структуры объекта метаданны�
 | `OutFile` | Записать результат в файл (UTF-8 BOM) |
 
 ```powershell
-powershell.exe -NoProfile -File skills/1c-meta-info/scripts/meta-info.ps1 -ObjectPath "<путь>"
+powershell.exe -NoProfile -File "<SKILL_DIR>/scripts/meta-info.ps1" -ObjectPath "<путь>"
 ```
 
 ## Три режима
