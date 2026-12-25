@@ -1,0 +1,85 @@
+{
+  "about": "Что агент обязан сделать в каждом сценарии маршрутизатора 1c-framework.md. Читает навык session-trace. Меняешь маршрутизатор или навык - поправь и этот список. any - достаточно любого из имен; when - шаг нужен только при условии и в охват не входит. Виды: навык, скрипт (имя файла без расширения), правило (путь внутри rules, строчными буквами), инструмент, файл (маска имени).",
+  "scenarios": {
+    "полный-анализ": {
+      "title": "Полный анализ объекта: Анализ, Задачи, Описание",
+      "steps": [
+        { "kind": "навык", "any": ["1c-doc-structure"] },
+        { "kind": "навык", "any": ["1c-defect-tasks"] },
+        { "kind": "навык", "any": ["1c-user-guide"] },
+        { "kind": "скрипт", "any": ["config-index"] },
+        { "kind": "скрипт", "any": ["meta-info"] },
+        { "kind": "скрипт", "any": ["role-access"] },
+        { "kind": "скрипт", "any": ["doc-terms"] },
+        { "kind": "правило", "any": ["workflow/defect-evidence.md"] },
+        { "kind": "правило", "any": ["bsl/platform-false-defects.md"] },
+        { "kind": "файл", "any": ["Анализ_{object}*.md"] },
+        { "kind": "файл", "any": ["Задачи_{object}*.md"] },
+        { "kind": "файл", "any": ["Описание_{object}*.md"] },
+        { "kind": "инструмент", "any": ["onec_check_code"], "when": "у объекта есть модули" },
+        { "kind": "инструмент", "any": ["onec_find_callers"], "when": "у модулей есть экспортные методы" },
+        { "kind": "инструмент", "any": ["onec_help_search", "onec_help_get"], "when": "дефект опирается на поведение платформы" },
+        { "kind": "скрипт", "any": ["form-info"], "when": "у объекта есть формы" },
+        { "kind": "скрипт", "any": ["skd-info"], "when": "это отчет на СКД" },
+        { "kind": "скрипт", "any": ["subsystem-info"], "when": "объект включен в подсистемы" }
+      ]
+    },
+    "ревью": {
+      "title": "Ревью кода по каталогу дефектов",
+      "steps": [
+        { "kind": "навык", "any": ["1c-code-review"] },
+        { "kind": "инструмент", "any": ["onec_check_code"] },
+        { "kind": "скрипт", "any": ["bsl-validate"] },
+        { "kind": "правило", "any": ["workflow/defect-evidence.md"] },
+        { "kind": "правило", "any": ["bsl/platform-false-defects.md"] },
+        { "kind": "скрипт", "any": ["query-validate"], "when": "в коде есть запросы" },
+        { "kind": "инструмент", "any": ["onec_help_search", "onec_help_get"], "when": "дефект опирается на поведение платформы" }
+      ]
+    },
+    "проверка-bsl": {
+      "title": "Проверка модуля и подробный отчет",
+      "steps": [
+        { "kind": "навык", "any": ["1c-bsl-check"] },
+        { "kind": "инструмент", "any": ["onec_check_code"] },
+        { "kind": "правило", "any": ["workflow/onec-mcp.md"] },
+        { "kind": "правило", "any": ["workflow/defect-evidence.md"] }
+      ]
+    },
+    "код": {
+      "title": "Написать или исправить код BSL",
+      "steps": [
+        { "kind": "правило", "any": ["bsl/1c-coding-standards.md", "bsl/module-structure.md", "forms/form_module_rules.md", "forms/form-module.md"] },
+        { "kind": "инструмент", "any": ["onec_check_code"] },
+        { "kind": "скрипт", "any": ["bsl-validate"] },
+        { "kind": "скрипт", "any": ["query-validate"], "when": "в коде есть запросы" },
+        { "kind": "скрипт", "any": ["bsp-api"], "when": "вызываются методы БСП" }
+      ]
+    },
+    "запрос": {
+      "title": "Написать или исправить запрос",
+      "steps": [
+        { "kind": "навык", "any": ["composing-1c-queries", "1c-query-optimization"] },
+        { "kind": "правило", "any": ["queries/1c-query-specifics.md", "queries/1c-report-direct-query.md"] },
+        { "kind": "скрипт", "any": ["query-validate"] }
+      ]
+    },
+    "форма": {
+      "title": "Создать или изменить управляемую форму",
+      "steps": [
+        { "kind": "навык", "any": ["1c-form-compile", "1c-form-edit", "1c-form-add"] },
+        { "kind": "скрипт", "any": ["form-compile", "form-edit", "form-add"] },
+        { "kind": "скрипт", "any": ["form-validate"] },
+        { "kind": "правило", "any": ["forms/1c-managed-forms-specifics.md", "forms/1c-form-reserved-names.md", "forms/form_module_rules.md", "forms/form-module.md", "forms/forms_events.md"] }
+      ]
+    },
+    "скд": {
+      "title": "Создать или изменить СКД",
+      "steps": [
+        { "kind": "навык", "any": ["1c-skd-compile", "1c-skd-edit"] },
+        { "kind": "скрипт", "any": ["skd-compile", "skd-edit"] },
+        { "kind": "скрипт", "any": ["skd-validate"] },
+        { "kind": "правило", "any": ["skd/1c-skd-specifics.md", "skd/1c-skd-two-pass-preprocessing.md"] }
+      ]
+    }
+  }
+}
