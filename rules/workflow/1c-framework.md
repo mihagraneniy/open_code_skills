@@ -59,6 +59,7 @@ powershell.exe -NoProfile -File "<корень набора>/skills/<навык>
 | Кто вызывает метод, что затронет правка | `find_callers` сервера `onec`, поиск `rg` | `rules/workflow/onec-mcp.md` |
 | Метод или тип платформы | `help_search`, `help_get` сервера `onec` | `rules/workflow/onec-mcp.md` |
 | Ревью кода | `1c-code-review`, `1c-bsl-check`, `1c-bsl-validate` | `rules/workflow/code-review-checklist.md`, `rules/workflow/review-bsl-dcs.md` |
+| Записать дефект куда угодно: ревью, отчет, документация | — | `rules/workflow/defect-evidence.md`, `rules/bsl/platform-false-defects.md` |
 | Разобраться в незнакомом коде | `1c-config-index`, `*-info`, `code_search` сервера `onec`, поиск `rg` по выгрузке | `rules/workflow/code-exploration-guide.md` |
 | Ошибка во время выполнения, странное поведение | `1c-config-index`, `*-info`, поиск `rg` | `rules/bsl/1c-bsl-runtime-specifics.md`, `rules/bsl/1c-transactions-and-locks.md` |
 | Описать объект, составить структуру документации | `1c-doc-structure` (сам вызывает нужные `*-info`) | `rules/workflow/code-exploration-guide.md` |
@@ -85,4 +86,5 @@ powershell.exe -NoProfile -File "<корень набора>/skills/<навык>
 ## Запреты
 
 - ❌ Выдумывать имена объектов, реквизитов, таблиц и методов 1С — только из выгрузки (`1c-config-index`, `*-info`, `1c-bsp-api check`).
+- ❌ Писать дефект без сценария и последствия или утверждать «в платформе это не работает» без справки — это гипотеза (`rules/workflow/defect-evidence.md`).
 - ❌ Писать «проверено», если проверял только по метаданным. Синтаксис проверен, только если `check_code` ответил без ошибок; выполнение не проверяется никогда.

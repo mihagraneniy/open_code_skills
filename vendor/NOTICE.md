@@ -23,6 +23,8 @@
 - **`1c-code-review`:** детекторы `code_review:*` дает BSL LS через onec-mcp, соответствие — в
   `references/bsl-ls-map.md`. Карточки каталога не менялись и упоминают EDT и Напарника: такие дефекты
   агент ищет чтением.
+- **Доказательность:** в `1c-code-review` (порядок работы, формат отчета) и `review-bsl-dcs.md` добавлены
+  сценарий, последствие и раздел «Гипотезы».
 - **onec-mcp:** ссылки на собственный MCP-сервер добавлены в `1c-bsl-validate`, `1c-query-validate`,
   `1c-query-optimization`, `composing-1c-queries`, `1c-cfe-patch-method`, `1c-ssl-patterns`, `1c-bsp-api`,
   в правила `1c-coding-standards`, `query-optimization-tips`, `code-review-checklist`,
@@ -38,7 +40,7 @@
 ## Собственное
 
 `skills/1c-bsl-check`, `skills/1c-doc-structure`, `skills/1c-doc-terms`, `rules/workflow/onec-mcp.md`,
-`rules/workflow/1c-framework.md` и
+`rules/workflow/1c-framework.md`, `rules/workflow/defect-evidence.md`, `rules/bsl/platform-false-defects.md` и
 `skills/1c-code-review/references/bsl-ls-map.md` написаны для этого репозитория. Словарь `1c-doc-terms`
 частично собран из соответствий в скриптах набора Ilias.
 

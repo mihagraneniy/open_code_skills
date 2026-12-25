@@ -7,7 +7,7 @@ description: Two-pass review of BSL changes and data composition schema (СКД)
 When requirements are supplied, identify the expected outcome and any prohibited side effects before reading the diff. Do not infer requirements from the implementation. Use two passes on the same source revision.
 
 1. **Auditor.** For each candidate, record the changed line or dataset field, the triggering input or report setting, and the observable consequence to check. In a BSL module, follow the affected caller and error path. In a report, inspect the dataset together with the affected settings variant (`1c-skd-info` shows datasets, fields, parameters and variants).
-2. **Critic.** Try to disprove each candidate against the surrounding code or schema. Look for a guard at the caller, a field mapping, an enforced parameter or an earlier aggregation. Keep findings with a demonstrated consequence, drop those contradicted by evidence, and put unresolved material risks in open questions with the specific check needed. Apply the severity policy of `1c-code-review`.
+2. **Critic.** Try to disprove each candidate against the surrounding code or schema. Look for a guard at the caller, a field mapping, an enforced parameter or an earlier aggregation. Keep findings with a demonstrated consequence, drop those contradicted by evidence, and put unresolved material risks in open questions with the specific check needed. Apply the severity policy of `1c-code-review` and the evidence rules in `rules/workflow/defect-evidence.md`; check platform claims against `rules/bsl/platform-false-defects.md`.
 
 ## СКД query checklist
 
